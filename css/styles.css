@@ -1042,6 +1042,8 @@ button {
 /* 5 Distinct Client Shapes + Featured Full-Row Card */
 .c-shape-dome { border-radius: 170px 170px 20px 20px; }
 .c-shape-blob { border-radius: 95px 20px 95px 20px; }
+.c-shape-blob img,
+.mini-shape-thumb.c-shape-blob img { object-position: center 48%; }
 .c-shape-octa { clip-path: polygon(0 0, 86% 0, 100% 22%, 100% 100%, 14% 100%, 0 78%); }
 .c-shape-octa img,
 .mini-shape-thumb.c-shape-octa img { object-position: center 54%; }
