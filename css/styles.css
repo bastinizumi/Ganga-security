@@ -1035,11 +1035,26 @@ button {
   transform: scale(1.06);
 }
 
-/* 4 Distinct Client Shapes */
+/* 5 Distinct Client Shapes + Featured Full-Row Card */
 .c-shape-dome { border-radius: 170px 170px 20px 20px; }
 .c-shape-blob { border-radius: 95px 20px 95px 20px; }
 .c-shape-octa { clip-path: polygon(0 0, 86% 0, 100% 22%, 100% 100%, 14% 100%, 0 78%); }
 .c-shape-squircle { border-radius: 56px; border: 3px solid var(--bg-ice-soft); }
+.c-shape-pillar { border-radius: 26px 110px 26px 26px; }
+.c-shape-pillar img { object-position: center 78%; }
+
+.client-card-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.client-card-wide .client-shape-box {
+  height: 300px;
+  margin-bottom: 0;
+}
 
 .client-badge {
   display: inline-block;
@@ -1897,7 +1912,12 @@ button {
   .cta-banner-actions,
   .cta-banner-actions .btn { width: 100%; }
 
-  .client-shape-box { height: 230px; }
+  .client-shape-box,
+  .client-card-wide .client-shape-box { height: 230px; }
+  .client-card-wide {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
   .quote-form-card, .modal-card { padding: 22px 18px; }
   .footer-bottom { justify-content: center; text-align: center; padding-bottom: 52px; }
   .webmission-credit { margin-right: 0; }
