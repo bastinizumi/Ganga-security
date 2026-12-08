@@ -20,8 +20,10 @@
   --text-body: #475569;
   --text-muted: #64748B;
   --border-light: #D8E7F5;
-  --shadow-soft: 0 12px 32px rgba(0, 88, 163, 0.08);
-  --shadow-hover: 0 20px 44px rgba(0, 88, 163, 0.16);
+  --border-3d-lip: #BDD7EF;
+  --shadow-soft: 0 5px 0 rgba(197, 221, 243, 0.85), 0 14px 32px rgba(0, 88, 163, 0.11);
+  --shadow-hover: 0 7px 0 rgba(145, 194, 238, 0.9), 0 26px 52px rgba(0, 88, 163, 0.22);
+  --shadow-3d-plate: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -2px 6px rgba(0, 88, 163, 0.04);
   --radius-md: 18px;
   --radius-lg: 26px;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -306,9 +308,12 @@ button {
   align-items: center;
   justify-content: center;
   gap: 9px;
+  padding: 12px 22px;
+  font-size: 0.92rem;
   font-weight: 700;
-  border-radius: 12px;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+  border-radius: 13px;
+  transform: translateY(0);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease;
   white-space: nowrap;
 }
 
@@ -317,40 +322,62 @@ button {
 .btn-block { width: 100%; padding: 14px 22px; }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--logo-sky) 0%, var(--logo-royal) 100%);
+  background: linear-gradient(180deg, #16A8EC 0%, var(--logo-sky) 42%, var(--logo-royal) 100%);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px rgba(0, 88, 163, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 5px 0 var(--logo-royal-dark), 0 14px 28px rgba(0, 88, 163, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(0, 88, 163, 0.34);
+  box-shadow: 0 7px 0 var(--logo-royal-dark), 0 20px 38px rgba(0, 88, 163, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--logo-royal-dark), 0 6px 14px rgba(0, 88, 163, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .btn-outline {
-  background: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 100%);
   color: var(--logo-charcoal);
-  border: 1.5px solid #CBD8E6;
+  border: 1.5px solid #C6DAEE;
+  box-shadow: 0 4px 0 #C6DAEE, 0 10px 22px rgba(0, 88, 163, 0.08), inset 0 1px 0 #FFFFFF;
 }
 
 .btn-outline:hover {
+  transform: translateY(-2px);
   border-color: var(--logo-royal);
   color: var(--logo-royal);
-  background: var(--bg-ice);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAF4FD 100%);
+  box-shadow: 0 6px 0 #9AC2E6, 0 14px 26px rgba(0, 88, 163, 0.14), inset 0 1px 0 #FFFFFF;
+}
+
+.btn-outline:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #9AC2E6, 0 4px 10px rgba(0, 88, 163, 0.1);
 }
 
 .btn-soft {
-  background: var(--bg-ice);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-ice) 100%);
   color: var(--logo-royal);
   padding: 12px 20px;
-  border: 1px solid var(--border-light);
+  border: 1px solid #C8DDF1;
+  box-shadow: 0 4px 0 #C8DDF1, 0 8px 18px rgba(0, 88, 163, 0.08), inset 0 1px 0 #FFFFFF;
   font-size: 0.88rem;
 }
 
 .btn-soft:hover {
-  background: linear-gradient(135deg, var(--logo-sky), var(--logo-royal));
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #16A8EC 0%, var(--logo-royal) 100%);
   color: #FFFFFF;
   border-color: transparent;
+  box-shadow: 0 6px 0 var(--logo-royal-dark), 0 14px 26px rgba(0, 88, 163, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-soft:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--logo-royal-dark);
 }
 
 /* ==========================================================================
@@ -479,23 +506,66 @@ button {
 }
 
 /* ==========================================================================
-   HERO SECTION + STYLISH MULTI-SHAPE COLLAGE
+   HERO SECTION + 3D SPATIAL STAGE COLLAGE
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 58px 0 84px;
-  background: linear-gradient(155deg, #FFFFFF 0%, #F3F8FD 65%, #E7F2FC 100%);
+  padding: 62px 0 88px;
+  background: linear-gradient(155deg, #FFFFFF 0%, #F3F8FD 62%, #E3F0FC 100%);
   overflow: hidden;
+  perspective: 1400px;
+}
+
+.hero::before,
+.page-hero::before {
+  content: "";
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -22%;
+  height: 82%;
+  background-image:
+    linear-gradient(to right, rgba(0, 149, 218, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 88, 163, 0.11) 1px, transparent 1px);
+  background-size: 52px 52px;
+  transform: rotateX(68deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  right: 43%;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(0, 149, 218, 0.14), rgba(255, 255, 255, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 22px 44px rgba(0, 88, 163, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  transform: rotateX(24deg) rotateY(-28deg) rotateZ(14deg);
+  animation: prismFloat3D 7s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes prismFloat3D {
+  0%, 100% { transform: rotateX(24deg) rotateY(-28deg) rotateZ(14deg) translateY(0); }
+  50% { transform: rotateX(30deg) rotateY(-18deg) rotateZ(20deg) translateY(-14px); }
 }
 
 .hero-soft-blob {
   position: absolute;
-  top: -140px;
-  right: -120px;
-  width: 560px;
-  height: 560px;
+  top: -120px;
+  right: -100px;
+  width: 580px;
+  height: 580px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 149, 218, 0.14), rgba(0, 88, 163, 0.04) 55%, transparent 72%);
+  background: radial-gradient(circle, rgba(0, 149, 218, 0.18), rgba(0, 88, 163, 0.05) 55%, transparent 72%);
   pointer-events: none;
 }
 
@@ -512,11 +582,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 7px 15px;
+  padding: 8px 16px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: 0 6px 18px rgba(0, 88, 163, 0.06);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3F9FF 100%);
+  border: 1px solid #C6DDF2;
+  box-shadow: 0 4px 0 #D4E6F6, 0 10px 22px rgba(0, 88, 163, 0.1), inset 0 1px 0 #FFFFFF;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--logo-royal);
@@ -560,36 +630,67 @@ button {
 .hero-highlights {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 22px;
+  align-items: stretch;
+  gap: 14px;
   padding-top: 24px;
   border-top: 1px solid var(--border-light);
+}
+
+.hl-item {
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 100%);
+  border: 1px solid #CCE0F4;
+  box-shadow: 0 4px 0 #CEE2F5, 0 10px 20px rgba(0, 88, 163, 0.07), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hl-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 #B0D1EE, 0 16px 28px rgba(0, 88, 163, 0.14), inset 0 1px 0 #FFFFFF;
 }
 
 .hl-item strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.28rem;
   color: var(--logo-royal);
 }
 
 .hl-item span {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   font-weight: 600;
 }
 
 .hl-divider {
-  width: 1px;
-  height: 36px;
-  background: var(--border-light);
+  display: none;
 }
 
-/* Right Collage: Logo Diagonal Slashes + Slanted Main Shape + Floating Circle */
+/* Right Collage: True 3D Multi-Plane Perspective Stage */
 .hero-collage {
+  --rx: 3deg;
+  --ry: -6deg;
   position: relative;
-  padding: 24px 12px 32px;
-  filter: drop-shadow(0 24px 44px rgba(0, 88, 163, 0.16));
+  padding: 28px 16px 38px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 28px 46px rgba(0, 88, 163, 0.2));
+}
+
+.hero-collage::before {
+  content: "";
+  position: absolute;
+  inset: 42px 24px 18px 26px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(226, 241, 254, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 0 rgba(190, 218, 242, 0.7), 0 28px 56px rgba(0, 88, 163, 0.16), inset 0 2px 3px #FFFFFF;
+  transform: translateZ(-16px);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .collage-slash-accent {
@@ -599,20 +700,22 @@ button {
   display: flex;
   gap: 10px;
   z-index: 1;
+  transform: translateZ(-28px);
 }
 
 .collage-slash-accent span {
   display: block;
-  width: 14px;
-  height: 110px;
+  width: 15px;
+  height: 116px;
   transform: skewX(-18deg);
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--logo-sky), var(--logo-royal));
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1AB0F4 0%, var(--logo-sky) 35%, var(--logo-royal-dark) 100%);
+  box-shadow: 5px 6px 0 rgba(0, 67, 126, 0.38), inset 1px 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .collage-slash-accent span:nth-child(2) {
-  width: 24px;
-  opacity: 0.85;
+  width: 26px;
+  opacity: 0.92;
 }
 
 .shape-hero-main {
@@ -624,6 +727,16 @@ button {
   overflow: hidden;
   clip-path: polygon(11% 0, 100% 0, 89% 100%, 0% 100%);
   background: var(--bg-charcoal);
+  transform: translateZ(18px);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.shape-hero-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, transparent 38%, rgba(0, 52, 104, 0.25) 100%);
+  pointer-events: none;
 }
 
 .shape-hero-main img {
@@ -640,16 +753,23 @@ button {
 
 .shape-hero-circle {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: -4px;
+  right: -2px;
   z-index: 3;
-  width: 148px;
-  height: 148px;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   border: 6px solid #FFFFFF;
   overflow: hidden;
-  box-shadow: 0 14px 32px rgba(0, 88, 163, 0.24);
+  box-shadow: 0 8px 0 #C7DDF0, 0 22px 42px rgba(0, 88, 163, 0.32), inset 0 2px 6px rgba(255, 255, 255, 0.5);
   background: var(--bg-charcoal);
+  transform: translateZ(52px);
+  animation: orbitBob3D 5.5s ease-in-out infinite;
+}
+
+@keyframes orbitBob3D {
+  0%, 100% { transform: translateZ(52px) translateY(0); }
+  50% { transform: translateZ(62px) translateY(-8px); }
 }
 
 .shape-hero-circle img {
@@ -661,17 +781,18 @@ button {
 
 .hero-float-card {
   position: absolute;
-  bottom: 4px;
+  bottom: 2px;
   left: 0;
   z-index: 4;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 20px 12px 14px;
+  padding: 12px 22px 12px 14px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: 0 16px 36px rgba(0, 88, 163, 0.16);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 6px 0 #BED8F0, 0 22px 44px rgba(0, 88, 163, 0.24), inset 0 1px 0 #FFFFFF;
+  transform: translateZ(72px);
 }
 
 .hfc-emblem {
@@ -785,15 +906,32 @@ button {
 .service-row-reverse .service-content { order: 1; }
 
 .service-visual-wrap {
+  --rx: 0deg;
+  --ry: 0deg;
   position: relative;
-  filter: drop-shadow(0 20px 38px rgba(0, 88, 163, 0.14));
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 24px 42px rgba(0, 88, 163, 0.22));
 }
 
 .shape-frame {
+  position: relative;
   width: 100%;
   height: 360px;
   overflow: hidden;
   background: var(--bg-charcoal);
+  transform: translateZ(14px);
+}
+
+.shape-frame::after,
+.client-shape-box::after,
+.mini-shape-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%, rgba(0, 48, 96, 0.18) 100%);
+  pointer-events: none;
 }
 
 .shape-frame img {
@@ -822,10 +960,10 @@ button {
   position: absolute;
   bottom: 18px;
   right: 18px;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--logo-sky), var(--logo-royal));
+  background: linear-gradient(180deg, #1EB0F2 0%, var(--logo-royal) 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 1.15rem;
@@ -833,7 +971,8 @@ button {
   display: grid;
   place-items: center;
   border: 4px solid #FFFFFF;
-  box-shadow: 0 10px 24px rgba(0, 88, 163, 0.28);
+  box-shadow: 0 5px 0 var(--logo-royal-dark), 0 14px 28px rgba(0, 88, 163, 0.34), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+  transform: translateZ(42px);
 }
 
 .service-row-reverse .shape-num-badge {
@@ -916,16 +1055,16 @@ button {
   gap: 16px;
   padding: 18px 20px;
   border-radius: var(--radius-md);
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-soft);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C8DDF1;
+  box-shadow: var(--shadow-soft), var(--shadow-3d-plate);
 }
 
 .prop-avatar {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--logo-sky), var(--logo-royal));
+  background: linear-gradient(180deg, #1AB0F4 0%, var(--logo-royal) 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 1.15rem;
@@ -933,6 +1072,7 @@ button {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: 0 4px 0 var(--logo-royal-dark), 0 10px 20px rgba(0, 88, 163, 0.24), inset 0 2px 2px rgba(255, 255, 255, 0.45);
 }
 
 .prop-role {
@@ -959,30 +1099,37 @@ button {
 }
 
 .pillar-card {
+  --rx: 0deg;
+  --ry: 0deg;
   padding: 24px;
   border-radius: var(--radius-md);
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C8DDF1;
+  box-shadow: var(--shadow-soft), var(--shadow-3d-plate);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .pillar-card:hover {
-  transform: translateY(-4px);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+  box-shadow: var(--shadow-hover), var(--shadow-3d-plate);
   border-color: var(--logo-sky);
 }
 
 .pillar-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--bg-ice-soft);
-  color: var(--logo-royal);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1AB0F4 0%, var(--logo-royal) 100%);
+  color: #FFFFFF;
   font-family: var(--font-display);
   font-weight: 700;
   display: grid;
   place-items: center;
   margin-bottom: 14px;
+  box-shadow: 0 4px 0 var(--logo-royal-dark), 0 8px 16px rgba(0, 88, 163, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateZ(18px);
 }
 
 .pillar-card h4 {
@@ -1004,28 +1151,35 @@ button {
 }
 
 .client-shaped-card {
+  --rx: 0deg;
+  --ry: 0deg;
   display: flex;
   flex-direction: column;
   padding: 22px;
   border-radius: var(--radius-lg);
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C8DDF1;
+  box-shadow: var(--shadow-soft), var(--shadow-3d-plate);
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
 .client-shaped-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  box-shadow: var(--shadow-hover), var(--shadow-3d-plate);
   border-color: var(--logo-sky);
 }
 
 .client-shape-box {
+  position: relative;
   width: 100%;
   height: 260px;
   overflow: hidden;
   background: var(--bg-charcoal);
   margin-bottom: 20px;
+  transform: translateZ(20px);
+  filter: drop-shadow(0 14px 24px rgba(0, 88, 163, 0.16));
 }
 
 .client-shape-box img {
@@ -1072,10 +1226,13 @@ button {
   font-weight: 800;
   letter-spacing: 0.1em;
   color: var(--logo-royal);
-  background: var(--bg-ice);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-ice) 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 2px 0 #D4E6F6;
   padding: 5px 11px;
   border-radius: 999px;
   margin-bottom: 10px;
+  transform: translateZ(14px);
 }
 
 .client-card-body h3 {
@@ -1102,8 +1259,9 @@ button {
   font-weight: 700;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--bg-ice);
-  border: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-ice) 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 2px 0 #D4E6F6;
   color: var(--logo-royal);
 }
 
@@ -1130,15 +1288,18 @@ button {
   gap: 14px;
   padding: 18px;
   border-radius: var(--radius-md);
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C8DDF1;
+  box-shadow: 0 4px 0 #CEE2F5, 0 12px 24px rgba(0, 88, 163, 0.08), inset 0 1px 0 #FFFFFF;
 }
 
 .info-icon {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background: var(--bg-ice);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-ice-soft) 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 3px 0 #BDD7EF;
   display: grid;
   place-items: center;
   font-size: 1.15rem;
@@ -1180,20 +1341,21 @@ button {
 .coverage-chips span:not(.cov-label) {
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 3px 0 #CEE2F5;
   color: var(--logo-royal);
 }
 
 .quote-form-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  border-top: 4px solid var(--logo-royal);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+  border: 1px solid #C4DCF2;
+  border-top: 5px solid var(--logo-royal);
   border-radius: var(--radius-lg);
-  padding: 30px;
-  box-shadow: var(--shadow-hover);
+  padding: 32px;
+  box-shadow: 0 7px 0 #BED8F0, 0 26px 56px rgba(0, 88, 163, 0.18), inset 0 1px 0 #FFFFFF;
 }
 
 .quote-form-card h3 {
@@ -1414,9 +1576,11 @@ button {
 
 .footer-logo-badge {
   display: inline-block;
-  background: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3F8FD 100%);
   padding: 10px 18px;
   border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 0 #BDD7EF, 0 16px 34px rgba(0, 0, 0, 0.32), inset 0 1px 0 #FFFFFF;
   margin-bottom: 16px;
 }
 
@@ -1476,18 +1640,19 @@ button {
   border-radius: 999px;
   font-weight: 700;
   font-size: 0.85rem;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-  transition: transform 0.22s ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25), 0 14px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 
 .dock-btn:hover { transform: translateY(-3px); }
-.dock-wa { background: #16A34A; color: #FFFFFF; }
-.dock-call { background: linear-gradient(135deg, var(--logo-sky), var(--logo-royal)); color: #FFFFFF; padding: 12px; }
+.dock-btn:active { transform: translateY(2px); }
+.dock-wa { background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%); color: #FFFFFF; box-shadow: 0 4px 0 #15803D, 0 12px 26px rgba(22, 163, 74, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.dock-call { background: linear-gradient(180deg, #1AB0F4 0%, var(--logo-royal) 100%); color: #FFFFFF; padding: 12px; box-shadow: 0 4px 0 var(--logo-royal-dark), 0 12px 26px rgba(0, 88, 163, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.38); }
 
 .reveal-up {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(950px) rotateX(9deg) translateY(28px) scale(0.97);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-up.is-visible,
@@ -1496,18 +1661,19 @@ button {
 .page-hero + .service-subnav-bar + .section .reveal-up,
 .page-hero + .section .reveal-up {
   opacity: 1;
-  transform: translateY(0);
+  transform: perspective(950px) rotateX(0deg) translateY(0) scale(1);
 }
 
 /* ==========================================================================
-   MULTI-PAGE SUBPAGE HERO, HOME PREVIEW CARDS & CTA BAND
+   MULTI-PAGE SUBPAGE HERO, 3D PREVIEW CARDS & CTA MONUMENT SLAB
    ========================================================================== */
 .page-hero {
   position: relative;
   padding: 58px 0 54px;
-  background: linear-gradient(155deg, #FFFFFF 0%, var(--bg-ice) 65%, #E7F2FC 100%);
+  background: linear-gradient(155deg, #FFFFFF 0%, var(--bg-ice) 65%, #E3F0FC 100%);
   border-bottom: 1px solid var(--border-light);
   overflow: hidden;
+  perspective: 1400px;
 }
 
 .page-hero-inner {
@@ -1565,28 +1731,35 @@ button {
 }
 
 .preview-card {
+  --rx: 0deg;
+  --ry: 0deg;
   display: flex;
   flex-direction: column;
   padding: 18px;
   border-radius: var(--radius-md);
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C8DDF1;
+  box-shadow: var(--shadow-soft), var(--shadow-3d-plate);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
 .preview-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  box-shadow: var(--shadow-hover), var(--shadow-3d-plate);
   border-color: var(--logo-sky);
 }
 
 .mini-shape-thumb {
+  position: relative;
   width: 100%;
   height: 180px;
   overflow: hidden;
   background: var(--bg-charcoal);
   margin-bottom: 16px;
+  transform: translateZ(18px);
+  filter: drop-shadow(0 12px 20px rgba(0, 88, 163, 0.16));
 }
 
 .mini-shape-thumb img {
@@ -1628,24 +1801,37 @@ button {
 }
 
 .workflow-card {
+  --rx: 0deg;
+  --ry: 0deg;
   padding: 26px;
   border-radius: var(--radius-md);
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-soft);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C8DDF1;
+  box-shadow: var(--shadow-soft), var(--shadow-3d-plate);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.workflow-card:hover {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+  box-shadow: var(--shadow-hover), var(--shadow-3d-plate);
+  border-color: var(--logo-sky);
 }
 
 .wf-num {
   display: inline-grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--logo-sky), var(--logo-royal));
+  background: linear-gradient(180deg, #1AB0F4 0%, var(--logo-royal) 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-weight: 700;
   margin-bottom: 14px;
+  box-shadow: 0 4px 0 var(--logo-royal-dark), 0 8px 18px rgba(0, 88, 163, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateZ(18px);
 }
 
 .workflow-card h3 {
@@ -1666,26 +1852,49 @@ button {
 }
 
 .sectors-band span {
-  padding: 8px 16px;
+  padding: 9px 17px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 4px 0 #CEE2F5, 0 8px 16px rgba(0, 88, 163, 0.08), inset 0 1px 0 #FFFFFF;
   color: var(--logo-royal);
   font-size: 0.84rem;
   font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sectors-band span:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #B0D1EE, 0 12px 22px rgba(0, 88, 163, 0.14);
 }
 
 .cta-banner {
-  background: linear-gradient(135deg, var(--logo-royal-dark) 0%, var(--logo-royal) 55%, var(--logo-sky) 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--logo-royal-dark) 0%, var(--logo-royal) 52%, var(--logo-sky) 100%);
+  border: 1px solid rgba(186, 230, 253, 0.32);
   border-radius: var(--radius-lg);
-  padding: 44px;
+  padding: 46px;
   color: #FFFFFF;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 26px;
-  box-shadow: 0 22px 46px rgba(0, 88, 163, 0.24);
+  box-shadow: 0 8px 0 #003568, 0 28px 56px rgba(0, 88, 163, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+.cta-banner::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -8%;
+  width: 320px;
+  height: 320px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 70%);
+  transform: rotate(22deg);
+  pointer-events: none;
 }
 
 .cta-banner-copy { max-width: 620px; }
@@ -1705,14 +1914,20 @@ button {
 }
 
 .btn-white {
-  background: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F8FE 100%);
   color: var(--logo-royal);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 5px 0 #B6D3EE, 0 14px 28px rgba(0, 0, 0, 0.2), inset 0 1px 0 #FFFFFF;
 }
 
 .btn-white:hover {
   transform: translateY(-2px);
-  background: var(--bg-ice);
+  background: #FFFFFF;
+  box-shadow: 0 7px 0 #B6D3EE, 0 18px 34px rgba(0, 0, 0, 0.26);
+}
+
+.btn-white:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #B6D3EE;
 }
 
 .btn-outline-white {
@@ -1747,8 +1962,9 @@ button {
   gap: 7px;
   padding: 8px 15px;
   border-radius: 999px;
-  background: var(--bg-ice);
-  border: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-ice) 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 3px 0 #CEE2F5;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--logo-charcoal);
@@ -1756,16 +1972,18 @@ button {
 }
 
 .service-pill-link:hover {
+  transform: translateY(-2px);
   border-color: var(--logo-sky);
   color: var(--logo-royal);
-  background: var(--bg-ice-soft);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-ice-soft) 100%);
+  box-shadow: 0 5px 0 #B0D1EE;
 }
 
 .service-pill-link.active {
-  background: linear-gradient(135deg, var(--logo-sky), var(--logo-royal));
+  background: linear-gradient(180deg, #1AB0F4 0%, var(--logo-royal) 100%);
   color: #FFFFFF;
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(0, 88, 163, 0.22);
+  box-shadow: 0 4px 0 var(--logo-royal-dark), 0 10px 20px rgba(0, 88, 163, 0.24);
 }
 
 .service-meta-row {
@@ -1776,10 +1994,11 @@ button {
 }
 
 .service-meta-box {
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--bg-ice);
-  border: 1px solid var(--border-light);
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-ice) 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 4px 0 #CEE2F5, inset 0 1px 0 #FFFFFF;
 }
 
 .service-meta-box span {
@@ -1810,31 +2029,37 @@ button {
 }
 
 .scope-card {
+  --rx: 0deg;
+  --ry: 0deg;
   padding: 26px;
   border-radius: var(--radius-md);
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C8DDF1;
+  box-shadow: var(--shadow-soft), var(--shadow-3d-plate);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .scope-card:hover {
-  transform: translateY(-4px);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
   border-color: var(--logo-sky);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--shadow-hover), var(--shadow-3d-plate);
 }
 
 .scope-num {
   display: inline-grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--bg-ice-soft);
-  color: var(--logo-royal);
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #1AB0F4 0%, var(--logo-royal) 100%);
+  color: #FFFFFF;
   font-family: var(--font-display);
   font-weight: 700;
   margin-bottom: 14px;
+  box-shadow: 0 4px 0 var(--logo-royal-dark), 0 8px 16px rgba(0, 88, 163, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateZ(18px);
 }
 
 .scope-card h3 {
@@ -1889,6 +2114,9 @@ button {
   .nav-actions .btn-sm { display: none; }
 
   .hero { padding: 36px 0 64px; }
+  .hero::after { display: none; }
+  .hero-collage { --rx: 0deg; --ry: 0deg; }
+  .hero-collage::before { inset: 22px 6px 14px; }
   .page-hero { padding: 40px 0 38px; }
   .cta-banner { padding: 30px 22px; }
   .hero-cta-row .btn { width: 100%; }
@@ -1945,8 +2173,9 @@ button {
     gap: 8px;
     text-align: center;
   }
-  .hl-item strong { font-size: 1.06rem; }
-  .hl-item span { font-size: 0.74rem; }
+  .hl-item { padding: 10px 6px; }
+  .hl-item strong { font-size: 0.98rem; }
+  .hl-item span { font-size: 0.7rem; }
   .hl-divider { display: none; }
 }
 

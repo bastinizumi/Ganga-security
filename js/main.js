@@ -320,4 +320,40 @@
   } else {
     revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+  /* ------------------------------------------------------------------------
+     6. INTERACTIVE 3D SPATIAL TILT ENGINE (Desktop Pointer)
+     ------------------------------------------------------------------------ */
+  var canHover3D = window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canHover3D) {
+    function bindTilt3D(selector, maxDeg, baseRx, baseRy) {
+      document.querySelectorAll(selector).forEach(function (el) {
+        var rafId = null;
+        el.addEventListener('pointermove', function (e) {
+          var rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(function () {
+            var rx = baseRx - ny * maxDeg;
+            var ry = baseRy + nx * maxDeg;
+            el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+            el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+          });
+        });
+        el.addEventListener('pointerleave', function () {
+          if (rafId) cancelAnimationFrame(rafId);
+          el.style.setProperty('--rx', baseRx + 'deg');
+          el.style.setProperty('--ry', baseRy + 'deg');
+        });
+      });
+    }
+
+    bindTilt3D('.hero-collage', 7, 3, -6);
+    bindTilt3D('.preview-card, .client-shaped-card, .pillar-card, .scope-card, .workflow-card, .service-visual-wrap', 6, 0, 0);
+  }
 })();
