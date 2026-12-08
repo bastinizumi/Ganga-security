@@ -20,10 +20,13 @@
       if (preloaderPct) preloaderPct.textContent = '100%';
       setTimeout(function () {
         preloader.classList.add('is-done');
-      }, 140);
+        setTimeout(function () {
+          preloader.style.display = 'none';
+        }, 340);
+      }, 90);
     };
 
-    var durationMs = 680;
+    var durationMs = 460;
     var startTs = null;
     var tickLoader = function (ts) {
       if (closed) return;
@@ -348,15 +351,27 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. SCROLL REVEAL & YEAR
+     5. SCROLL PROGRESS, GSAP SCROLLTRIGGER & REVEAL CHOREOGRAPHY
      ------------------------------------------------------------------------ */
   var yearSpan = document.getElementById('year-span');
   if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
 
-  var staggerContainers = '.preview-grid-4, .preview-grid-3, .clients-shaped-grid, .workflow-3, .scope-grid-4, .about-pillars, .command-pillars';
+  var progressBar = document.getElementById('scroll-progress-bar');
+  if (progressBar) {
+    var updateScrollProgress = function () {
+      var docEl = document.documentElement;
+      var maxScroll = docEl.scrollHeight - window.innerHeight;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
+  var staggerContainers = '.preview-grid-4, .preview-grid-3, .clients-shaped-grid, .workflow-3, .scope-grid-4, .about-pillars, .command-pillars, .heritage-metrics-strip';
   document.querySelectorAll(staggerContainers).forEach(function (grid) {
     Array.prototype.forEach.call(grid.querySelectorAll('.reveal-up'), function (card, idx) {
-      card.style.transitionDelay = (idx * 80) + 'ms';
+      card.style.transitionDelay = (idx * 40) + 'ms';
     });
   });
 
@@ -375,8 +390,169 @@
     revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  /* Animated Stat Counters */
+  var counterNodes = document.querySelectorAll('[data-count-to]');
+  if (counterNodes.length && 'IntersectionObserver' in window) {
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        countObserver.unobserve(el);
+        var target = parseInt(el.getAttribute('data-count-to'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        if (isNaN(target)) return;
+        var start = performance.now();
+        var dur = 360;
+        var stepCount = function (now) {
+          var p = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (p < 1) requestAnimationFrame(stepCount);
+        };
+        requestAnimationFrame(stepCount);
+      });
+    }, { threshold: 0.2 });
+    counterNodes.forEach(function (n) { countObserver.observe(n); });
+  }
+
+  /* Optional GSAP 3 + ScrollTrigger Scroll Scrubbing Choreography */
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+
+    var heroMain = document.querySelector('.shape-hero-main');
+    var heroCircle = document.querySelector('.shape-hero-circle');
+    var heroFloat = document.querySelector('.hero-float-card');
+    if (heroMain) {
+      window.gsap.to(heroMain, {
+        y: -26,
+        scale: 1.03,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+    }
+    if (heroCircle) {
+      window.gsap.to(heroCircle, {
+        y: -44,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+    }
+    if (heroFloat) {
+      window.gsap.to(heroFloat, {
+        y: -14,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+    }
+
+    var cmdStage = document.querySelector('.command-3d-stage');
+    if (cmdStage) {
+      window.gsap.fromTo(cmdStage,
+        { y: 24 },
+        {
+          y: -18,
+          ease: 'none',
+          scrollTrigger: { trigger: cmdStage, start: 'top 90%', end: 'bottom 15%', scrub: 1 }
+        }
+      );
+    }
+
+    /* Ready-to-wire Video ScrollTrigger hook for future H.264 MP4 clips */
+    document.querySelectorAll('video[data-scroll-video]').forEach(function (vid) {
+      vid.pause();
+      vid.addEventListener('loadedmetadata', function () {
+        if (!vid.duration) return;
+        window.gsap.to(vid, {
+          currentTime: vid.duration,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: vid.closest('.video-scrub-stage') || vid,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            scrub: 0.6
+          }
+        });
+      });
+    });
+  }
+
   /* ------------------------------------------------------------------------
-     6. INTERACTIVE 3D SPATIAL TILT & SPECULAR GLARE ENGINE (Desktop Pointer)
+     6. REAL-TIME 3D HOLOGRAPHIC HEXAGONAL SHIELD CANVAS (60fps Overlay)
+     ------------------------------------------------------------------------ */
+  var holoCanvas = document.getElementById('shield-holo-canvas');
+  if (holoCanvas && holoCanvas.getContext && !reducedMotion) {
+    var ctx = holoCanvas.getContext('2d');
+    var resizeHolo = function () {
+      var rect = holoCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      holoCanvas.width = Math.round(rect.width * dpr);
+      holoCanvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeHolo();
+    window.addEventListener('resize', resizeHolo);
+
+    var holoAngle = 0;
+    var holoActive = true;
+    if ('IntersectionObserver' in window) {
+      var holoObs = new IntersectionObserver(function (entries) {
+        holoActive = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      holoObs.observe(holoCanvas);
+    }
+
+    var drawHexDome = function () {
+      if (holoActive) {
+        var rect = holoCanvas.getBoundingClientRect();
+        var w = rect.width;
+        var h = rect.height;
+        if (w > 0 && h > 0) {
+          ctx.clearRect(0, 0, w, h);
+          holoAngle += 0.008;
+          var cx = w * 0.5;
+          var cy = h * 0.54;
+
+          // Subtle rotating isometric holographic rings around the shield base
+          for (var ring = 0; ring < 2; ring++) {
+            var rX = w * (0.29 + ring * 0.11);
+            var rY = rX * 0.34;
+            ctx.save();
+            ctx.translate(cx, cy + h * 0.14);
+            ctx.strokeStyle = ring === 0 ? 'rgba(56, 189, 248, 0.35)' : 'rgba(0, 149, 218, 0.24)';
+            ctx.lineWidth = 1.4;
+            ctx.setLineDash([8, 6]);
+            ctx.lineDashOffset = (ring === 0 ? 1 : -1) * holoAngle * 36;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rX, rY, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Orbiting luminous hexagonal shield nodes rising subtly
+          ctx.save();
+          ctx.setLineDash([]);
+          var domeR = Math.min(w, h) * 0.32;
+          for (var i = 0; i < 6; i++) {
+            var a = holoAngle + (i * Math.PI) / 3;
+            var px = cx + Math.cos(a) * domeR * 1.15;
+            var py = cy - h * 0.06 + Math.sin(a) * domeR * 0.36;
+            ctx.fillStyle = 'rgba(125, 211, 252, 0.65)';
+            ctx.beginPath();
+            ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(drawHexDome);
+    };
+    requestAnimationFrame(drawHexDome);
+  }
+
+  /* ------------------------------------------------------------------------
+     7. INTERACTIVE 3D SPATIAL TILT & SPECULAR GLARE ENGINE (Desktop Pointer)
      ------------------------------------------------------------------------ */
   var canHover3D = window.matchMedia &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
