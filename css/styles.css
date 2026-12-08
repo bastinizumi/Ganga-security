@@ -157,8 +157,8 @@ button {
 }
 
 .brand-svg {
-  width: 204px;
-  height: 48px;
+  width: 150px;
+  height: 58px;
   color: var(--logo-charcoal);
 }
 
@@ -675,8 +675,8 @@ button {
 }
 
 .hfc-emblem {
-  width: 54px;
-  height: 36px;
+  width: 52px;
+  height: 40px;
   display: grid;
   place-items: center;
 }
@@ -1396,8 +1396,8 @@ button {
 }
 
 .footer-logo-svg {
-  width: 224px;
-  height: 52px;
+  width: 186px;
+  height: 72px;
   color: var(--logo-charcoal);
 }
 
@@ -1860,7 +1860,7 @@ button {
 @media (max-width: 768px) {
   :root { --nav-h: 68px; }
   .top-bar { display: none; }
-  .brand-svg { width: 168px; height: 40px; }
+  .brand-svg { width: 126px; height: 49px; }
   .nav-actions .btn-sm { display: none; }
 
   .hero { padding: 36px 0 64px; }

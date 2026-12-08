@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 202" role="img" aria-label="Ganga Security Services — 100% Safety Guaranteed">
+  <defs>
+    <linearGradient id="gangaBlueLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#008FD5" />
+      <stop offset="100%" stop-color="#009EE0" />
+    </linearGradient>
+    <linearGradient id="gangaShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066B2" />
+      <stop offset="100%" stop-color="#00529B" />
+    </linearGradient>
+  </defs>
+  <text x="275" y="17" textLength="237" lengthAdjust="spacing" fill="#2D3663" font-family="'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">100% SAFETY GUARANTEED</text>
+  <g fill="url(#gangaBlueLight)">
+    <path d="M18 64 H48 V75.5 H19 C15.2 75.5 13.5 77.2 13.5 81 V99 C13.5 102.8 15.2 104.5 19 104.5 H36 V94 H27 V85.5 H48 V116 H18 C7.5 116 2 110.2 2 99.5 V80.5 C2 69.8 7.5 64 18 64 Z" />
+    <path d="M53 116 L71.2 68 C72.6 64.8 74.5 64 77 64 C79.5 64 81.4 64.8 82.8 68 L101 116 H89.2 L77 81.5 L64.8 116 Z" />
+    <path d="M109 116 V64 H121 L148 99 V64 H160 V116 H148 L121 81 V116 Z" />
+    <path d="M182 64 H215 V75.5 H183 C179.2 75.5 177.5 77.2 177.5 81 V99 C177.5 102.8 179.2 104.5 183 104.5 H203 V94 H194 V85.5 H215 V116 H182 C171.5 116 166 110.2 166 99.5 V80.5 C166 69.8 171.5 64 182 64 Z" />
+    <path d="M220 116 L237.2 68 C238.6 64.8 240.5 64 243 64 C245.5 64 247.4 64.8 248.8 68 L266 116 H254.2 L243 81.5 L231.8 116 Z" />
+  </g>
+  <text x="3" y="145" textLength="262" lengthAdjust="spacing" fill="#3E4147" font-family="'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="21" font-weight="700">SECURITY SERVICES</text>
+  <g fill="url(#gangaShieldGrad)">
+    <path d="M276 24 H428 L329 198 H263 C275 186 283 173 287 164 C297 163 315 163 321 155 C325 150 324 146 322 143 C327 140 328 136 324 132 C333 131 340 127 338 121 C336 115 331 108 329 103 C330 96 332 90 335 88 L366 84 C354 77 344 72 336 68 C331 48 313 29 276 24 Z" />
+    <path d="M308 87 H338 L335 89.5 H310 Z" />
+    <path d="M317 96.5 L330 96.5 C329 101.5 322 102.5 317 96.5 Z" />
+    <polygon points="444,24 463,24 364,198 345,198" />
+    <polygon points="478,24 512,24 414,198 380,198" />
+  </g>
+</svg>
