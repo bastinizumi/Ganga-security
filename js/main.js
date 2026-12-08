@@ -5,6 +5,53 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
+     0. BRANDED 3D PRELOADER CONTROLLER
+     ------------------------------------------------------------------------ */
+  var preloader = document.getElementById('site-preloader');
+  var preloaderFill = document.getElementById('preloader-fill');
+  var preloaderPct = document.getElementById('preloader-pct');
+
+  if (preloader) {
+    var closed = false;
+    var finishPreloader = function () {
+      if (closed) return;
+      closed = true;
+      if (preloaderFill) preloaderFill.style.width = '100%';
+      if (preloaderPct) preloaderPct.textContent = '100%';
+      setTimeout(function () {
+        preloader.classList.add('is-done');
+      }, 140);
+    };
+
+    var durationMs = 680;
+    var startTs = null;
+    var tickLoader = function (ts) {
+      if (closed) return;
+      if (!startTs) startTs = ts;
+      var elapsed = ts - startTs;
+      var progress = Math.min(1, elapsed / durationMs);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var pct = Math.round(eased * 100);
+      if (preloaderFill) preloaderFill.style.width = pct + '%';
+      if (preloaderPct) preloaderPct.textContent = pct + '%';
+      if (progress < 1) {
+        requestAnimationFrame(tickLoader);
+      } else {
+        finishPreloader();
+      }
+    };
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishPreloader();
+    } else {
+      requestAnimationFrame(tickLoader);
+    }
+
+    preloader.addEventListener('click', finishPreloader);
+    setTimeout(finishPreloader, 1500);
+  }
+
+  /* ------------------------------------------------------------------------
      1. STICKY NAVBAR SHADOW
      ------------------------------------------------------------------------ */
   var navbar = document.getElementById('navbar');
@@ -306,6 +353,13 @@
   var yearSpan = document.getElementById('year-span');
   if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
 
+  var staggerContainers = '.preview-grid-4, .preview-grid-3, .clients-shaped-grid, .workflow-3, .scope-grid-4, .about-pillars, .command-pillars';
+  document.querySelectorAll(staggerContainers).forEach(function (grid) {
+    Array.prototype.forEach.call(grid.querySelectorAll('.reveal-up'), function (card, idx) {
+      card.style.transitionDelay = (idx * 80) + 'ms';
+    });
+  });
+
   var revealTargets = document.querySelectorAll('.reveal-up');
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
@@ -315,14 +369,14 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     revealTargets.forEach(function (el) { observer.observe(el); });
   } else {
     revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
   /* ------------------------------------------------------------------------
-     6. INTERACTIVE 3D SPATIAL TILT ENGINE (Desktop Pointer)
+     6. INTERACTIVE 3D SPATIAL TILT & SPECULAR GLARE ENGINE (Desktop Pointer)
      ------------------------------------------------------------------------ */
   var canHover3D = window.matchMedia &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
@@ -335,14 +389,18 @@
         el.addEventListener('pointermove', function (e) {
           var rect = el.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
-          var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          var px = ((e.clientX - rect.left) / rect.width) * 100;
+          var py = ((e.clientY - rect.top) / rect.height) * 100;
+          var nx = (px / 100) * 2 - 1;
+          var ny = (py / 100) * 2 - 1;
           if (rafId) cancelAnimationFrame(rafId);
           rafId = requestAnimationFrame(function () {
             var rx = baseRx - ny * maxDeg;
             var ry = baseRy + nx * maxDeg;
             el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
             el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+            el.style.setProperty('--mx', px.toFixed(1) + '%');
+            el.style.setProperty('--my', py.toFixed(1) + '%');
           });
         });
         el.addEventListener('pointerleave', function () {
@@ -354,6 +412,7 @@
     }
 
     bindTilt3D('.hero-collage', 7, 3, -6);
+    bindTilt3D('.command-3d-stage', 6, 2, 5);
     bindTilt3D('.preview-card, .client-shaped-card, .pillar-card, .scope-card, .workflow-card, .service-visual-wrap', 6, 0, 0);
   }
 })();

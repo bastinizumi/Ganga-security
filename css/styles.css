@@ -304,6 +304,8 @@ button {
    BUTTONS
    ========================================================================== */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -315,6 +317,25 @@ button {
   transform: translateY(0);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease;
   white-space: nowrap;
+}
+
+.btn-primary::after,
+.cta-banner .btn-white::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.cta-banner .btn-white:hover::after {
+  left: 145%;
 }
 
 .btn-sm { padding: 10px 18px; font-size: 0.84rem; }
@@ -594,11 +615,26 @@ button {
 }
 
 .dot-live {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--logo-sky);
-  box-shadow: 0 0 0 4px rgba(0, 149, 218, 0.2);
+  box-shadow: 0 0 0 4px rgba(0, 149, 218, 0.22);
+}
+
+.dot-live::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 149, 218, 0.55);
+  animation: sonarPulse3D 2.2s ease-out infinite;
+}
+
+@keyframes sonarPulse3D {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  80%, 100% { transform: scale(2.1); opacity: 0; }
 }
 
 .hero-title {
@@ -2113,6 +2149,286 @@ button {
 }
 
 /* ==========================================================================
+   3D PRELOADER, SPECULAR GLARE, 3D COMMAND SHOWCASE & 6-CLIENT GRID
+   ========================================================================== */
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(155deg, #FFFFFF 0%, #F3F8FD 60%, #E1EFFC 100%);
+  perspective: 1200px;
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.52s ease;
+}
+
+.site-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04) translateZ(40px);
+  pointer-events: none;
+}
+
+.preloader-3d-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  transform-style: preserve-3d;
+}
+
+.preloader-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 149, 218, 0.34);
+  pointer-events: none;
+}
+
+.preloader-orbit-ring.ring-1 {
+  width: 340px;
+  height: 340px;
+  border-top-color: var(--logo-sky);
+  border-right-color: var(--logo-royal);
+  animation: spinOrbit1 3.6s linear infinite;
+}
+
+.preloader-orbit-ring.ring-2 {
+  width: 400px;
+  height: 400px;
+  border-style: solid;
+  border-color: rgba(0, 88, 163, 0.1) rgba(0, 149, 218, 0.38) rgba(0, 88, 163, 0.08) transparent;
+  animation: spinOrbit2 5s linear infinite reverse;
+}
+
+@keyframes spinOrbit1 {
+  from { transform: rotateX(58deg) rotateZ(0deg); }
+  to { transform: rotateX(58deg) rotateZ(360deg); }
+}
+
+@keyframes spinOrbit2 {
+  from { transform: rotateY(42deg) rotateX(24deg) rotateZ(0deg); }
+  to { transform: rotateY(42deg) rotateX(24deg) rotateZ(360deg); }
+}
+
+.preloader-logo-card {
+  position: relative;
+  z-index: 2;
+  width: min(320px, 86vw);
+  padding: 24px 26px 20px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 8px 0 #BCD6EE, 0 28px 60px rgba(0, 88, 163, 0.22), inset 0 2px 0 #FFFFFF;
+  text-align: center;
+  animation: loaderCardFloat 1.8s ease-in-out infinite;
+}
+
+@keyframes loaderCardFloat {
+  0%, 100% { transform: translateY(0) translateZ(20px); }
+  50% { transform: translateY(-6px) translateZ(28px); }
+}
+
+.preloader-logo-svg {
+  width: 190px;
+  height: 67px;
+  margin: 0 auto 14px;
+  display: block;
+}
+
+.preloader-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #E2EEF9;
+  border: 1px solid #CBE0F4;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.preloader-progress-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--logo-royal), var(--logo-sky), #38BDF8);
+  transition: width 0.08s linear;
+}
+
+.preloader-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--logo-royal);
+}
+
+.preloader-status-row strong {
+  font-family: var(--font-display);
+  color: var(--logo-sky);
+}
+
+/* Card Specular Glare Follow */
+.preview-card,
+.client-shaped-card,
+.pillar-card,
+.scope-card,
+.workflow-card {
+  position: relative;
+}
+
+.preview-card::before,
+.client-shaped-card::before,
+.pillar-card::before,
+.scope-card::before,
+.workflow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.58), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.preview-card:hover::before,
+.client-shaped-card:hover::before,
+.pillar-card:hover::before,
+.scope-card:hover::before,
+.workflow-card:hover::before {
+  opacity: 1;
+}
+
+/* Home 3D Command Architecture & 6-Landmark 3-Col Grid */
+.preview-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.command-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 46px;
+  align-items: center;
+}
+
+.command-3d-stage {
+  --rx: 2deg;
+  --ry: 5deg;
+  position: relative;
+  padding: 16px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F8FF 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 8px 0 #BCD6EE, 0 28px 58px rgba(0, 88, 163, 0.18), inset 0 2px 0 #FFFFFF;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.command-3d-visual {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #F4F9FE;
+  transform: translateZ(16px);
+}
+
+.command-3d-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.command-3d-stage:hover .command-3d-visual img {
+  transform: scale(1.04);
+}
+
+.command-float-chip {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 4px 0 #C4DDF2, 0 14px 28px rgba(0, 88, 163, 0.22);
+  transform: translateZ(46px);
+}
+
+.command-chip-top {
+  top: -12px;
+  right: 18px;
+}
+
+.command-chip-bottom {
+  bottom: -14px;
+  left: 18px;
+}
+
+.command-chip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--logo-sky);
+  box-shadow: 0 0 0 4px rgba(0, 149, 218, 0.2);
+}
+
+.command-float-chip span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--logo-royal);
+}
+
+.command-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.command-pillars .pillar-card {
+  padding: 20px;
+}
+
+.zone-beacon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 100%);
+  border: 1px solid #C6DEF3;
+  box-shadow: 0 4px 0 #CEE2F5, 0 8px 16px rgba(0, 88, 163, 0.08), inset 0 1px 0 #FFFFFF;
+  color: var(--logo-royal);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.zone-beacon::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--logo-sky);
+}
+
+.zone-beacon:hover {
+  transform: translateY(-2px);
+  border-color: var(--logo-sky);
+  box-shadow: 0 6px 0 #B0D1EE, 0 12px 22px rgba(0, 88, 163, 0.14);
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -2122,12 +2438,14 @@ button {
   .hero-grid,
   .service-row,
   .about-grid,
+  .command-grid,
   .contact-layout,
   .modal-grid {
     grid-template-columns: 1fr;
   }
 
-  .preview-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .preview-grid-4,
+  .preview-grid-3 { grid-template-columns: repeat(2, 1fr); }
   .workflow-3,
   .other-services-grid { grid-template-columns: 1fr; }
   .service-meta-row { grid-template-columns: 1fr; }
@@ -2159,13 +2477,20 @@ button {
   .section { padding: 64px 0; }
   .shape-frame { height: 260px; }
   .preview-grid-4,
+  .preview-grid-3,
   .about-pillars,
+  .command-pillars,
   .scope-grid-4,
   .clients-shaped-grid,
   .form-row-2,
   .footer-grid {
     grid-template-columns: 1fr;
   }
+  .command-3d-stage { --rx: 0deg; --ry: 0deg; padding: 12px; }
+  .command-chip-top { top: 8px; right: 12px; }
+  .command-chip-bottom { bottom: 8px; left: 12px; }
+  .preloader-orbit-ring.ring-1 { width: 250px; height: 250px; }
+  .preloader-orbit-ring.ring-2 { width: 300px; height: 300px; }
 
   .service-pill-nav {
     flex-wrap: nowrap;
