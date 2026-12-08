@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 202" role="img" aria-label="Ganga Security Services — 100% Safety Guaranteed">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 520 182" role="img" aria-label="Ganga Security Services">
   <defs>
     <linearGradient id="gangaBlueLight" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#008FD5" />
@@ -9,7 +9,6 @@
       <stop offset="100%" stop-color="#00529B" />
     </linearGradient>
   </defs>
-  <text x="275" y="17" textLength="237" lengthAdjust="spacing" fill="#2D3663" font-family="'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">100% SAFETY GUARANTEED</text>
   <g fill="url(#gangaBlueLight)">
     <path d="M18 64 H48 V75.5 H19 C15.2 75.5 13.5 77.2 13.5 81 V99 C13.5 102.8 15.2 104.5 19 104.5 H36 V94 H27 V85.5 H48 V116 H18 C7.5 116 2 110.2 2 99.5 V80.5 C2 69.8 7.5 64 18 64 Z" />
     <path d="M53 116 L71.2 68 C72.6 64.8 74.5 64 77 64 C79.5 64 81.4 64.8 82.8 68 L101 116 H89.2 L77 81.5 L64.8 116 Z" />
