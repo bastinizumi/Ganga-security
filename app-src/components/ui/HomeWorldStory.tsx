@@ -28,11 +28,11 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
   return (
     <div className="home-world-chapters">
       {/* ====================================================================
-          SCENE 01 — THE GANGA HEADQUARTERS (0% - 15%)
+          SCENE 01 — EXTERIOR HQ (0% - 14%) — Center & Roof Logo Unobstructed
           ==================================================================== */}
       <section className="world-chapter chapter-hero" id="scene-01-hq" data-scene-idx="0">
-        <div className="container chapter-split">
-          <div className="glass-hero-panel">
+        <div className="container chapter-split cinema-hero-split">
+          <div className="glass-hero-panel cinema-glass-card">
             <div className="eyebrow-pill">
               <span className="dot-live" />
               <span>{BUSINESS_INFO.tagline}</span>
@@ -79,13 +79,11 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
             </div>
           </div>
 
-          {/* Right Foreground Badge anchored cleanly without obstructing Hero 3D Building */}
+          {/* Bottom-Right Proprietor Badge + Scroll Prompt keeping Center HQ Building Wide Open */}
           <div className="hero-right-anchor">
-            <div className="hero-photo-peek">
-              <img
-                src="./assets/images/guard-bouncer-duo.jpg"
-                alt="Uniformed Security Officer and Executive Bouncer from Ganga Security Services"
-              />
+            <div className="cinema-scroll-hint">
+              <span className="hint-dot" />
+              <span>Scroll Slowly Forward &amp; Back to Explore HQ ↓</span>
             </div>
             <div className="hero-float-card">
               <div className="hfc-emblem">
@@ -122,25 +120,25 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
       </div>
 
       {/* ====================================================================
-          SCENE 02 — SECURITY PERSONNEL EXPERIENCE (15% - 28%)
+          SCENE 02 — OFFICERS WALKING APPROACH (14% - 30%) — Center Guards Clear
           ==================================================================== */}
-      <section className="world-chapter" id="scene-02-guards" data-scene-idx="1">
+      <section className="world-chapter chapter-cinema-side" id="scene-02-guards" data-scene-idx="1">
         <div className="container chapter-right-card">
-          <TiltCard3D className="glass-stage-card">
+          <TiltCard3D className="glass-stage-card compact-side-card">
             <span className="section-tag">SCENE 02 &bull; ENTRANCE PROTOCOL</span>
             <h2 className="section-title">
               Professional Security Personnel. <span className="text-blue">Verified Teams.</span>
             </h2>
-            <p className="section-sub" style={{ marginBottom: 18 }}>
-              Uniformed Indian male officers managing access walk-through checks beside alert lady security personnel
-              safeguarding corporate lobbies, apartments, hospitals, and spiritual sites.
+            <p className="section-sub" style={{ marginBottom: 16 }}>
+              Trained Indian male and lady security officers managing access control, visitor etiquette, and 24/7
+              premises vigilance.
             </p>
             <div className="personnel-highlights">
               <div className="personnel-badge">
                 <img src="./assets/images/gss-guard-portrait.jpg" alt="Ganga uniformed security guard" />
                 <div>
                   <strong>Reliable Deployment</strong>
-                  <span>24/7 Supervised Day &amp; Night Posts</span>
+                  <span>24/7 Supervised Posts</span>
                 </div>
               </div>
               <button type="button" className="btn btn-primary btn-sm" onClick={() => onNavigate('security-guards')}>
@@ -152,9 +150,9 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
       </section>
 
       {/* ====================================================================
-          SCENE 03 — COMMAND CENTER & HOLOGRAPHIC SHIELD (28% - 43%)
+          SCENE 03 — COMMAND CENTER & HOLOGRAPHIC SHIELD (30% - 48%)
           ==================================================================== */}
-      <section className="world-chapter" id="scene-03-command" data-scene-idx="2">
+      <section className="world-chapter chapter-cinema-bottom" id="scene-03-command" data-scene-idx="2">
         <div className="container">
           <div className="command-glass-overlay">
             <div className="command-head-row">
@@ -195,9 +193,9 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
       </section>
 
       {/* ====================================================================
-          SCENE 04 — FOUR MONUMENTAL SERVICE WORLDS (43% - 60%)
+          SCENE 04 — FOUR MONUMENTAL SERVICE PORTALS (48% - 66%)
           ==================================================================== */}
-      <section className="world-chapter" id="scene-04-portals" data-scene-idx="3">
+      <section className="world-chapter chapter-cinema-bottom" id="scene-04-portals" data-scene-idx="3">
         <div className="container">
           <div className="glass-band-header">
             <div>
@@ -226,9 +224,9 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
       </section>
 
       {/* ====================================================================
-          SCENE 05 — TRUSTED CLIENT ARCHITECTURE (60% - 75%)
+          SCENE 05 — TRUSTED CLIENT ARCHITECTURE GALLERY (66% - 82%)
           ==================================================================== */}
-      <section className="world-chapter" id="scene-05-clients" data-scene-idx="4">
+      <section className="world-chapter chapter-cinema-bottom" id="scene-05-clients" data-scene-idx="4">
         <div className="container">
           <div className="glass-band-header">
             <div>
@@ -256,9 +254,9 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
       </section>
 
       {/* ====================================================================
-          SCENE 06 — CHENNAI CITY OPERATIONS (75% - 90%)
+          SCENE 06 — CHENNAI SKYLINE & OPERATIONS (82% - 92%)
           ==================================================================== */}
-      <section className="world-chapter" id="scene-06-chennai" data-scene-idx="5">
+      <section className="world-chapter chapter-cinema-bottom" id="scene-06-chennai" data-scene-idx="5">
         <div className="container">
           <div className="city-hud-overlay">
             <div className="city-hud-left">

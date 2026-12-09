@@ -20,13 +20,13 @@ export const BUSINESS_INFO = {
  * Seven continuous camera waypoints synchronized with GSAP ScrollTrigger & scene sections
  */
 export const SCENE_WAYPOINTS: WaypointSpec[] = [
-  { id: 'scene-01-hq', label: '01 Headquarters', scrollAt: 0.0, position: [0.0, 4.4, 15.2], lookAt: [0.0, 2.0, 0.0] },
-  { id: 'scene-02-guards', label: '02 Personnel', scrollAt: 0.16, position: [1.4, 2.25, 8.6], lookAt: [0.3, 1.35, 3.2] },
-  { id: 'scene-03-command', label: '03 Command Shield', scrollAt: 0.34, position: [0.0, 3.3, 1.4], lookAt: [0.0, 2.2, -9.2] },
-  { id: 'scene-04-portals', label: '04 Service Portals', scrollAt: 0.52, position: [0.0, 3.2, -13.5], lookAt: [0.0, 2.1, -24.5] },
-  { id: 'scene-05-clients', label: '05 Client Landmarks', scrollAt: 0.68, position: [0.0, 3.8, -28.0], lookAt: [0.0, 1.6, -40.5] },
-  { id: 'scene-06-chennai', label: '06 Chennai Map', scrollAt: 0.84, position: [0.6, 7.6, -45.5], lookAt: [0.0, 0.4, -55.0] },
-  { id: 'scene-07-contact', label: '07 Control Room', scrollAt: 1.0, position: [0.0, 2.8, -62.5], lookAt: [0.0, 1.5, -72.0] }
+  { id: 'scene-01-hq', label: '01 Exterior HQ', scrollAt: 0.0, position: [0, 0, 0], lookAt: [0, 0, 0] },
+  { id: 'scene-02-guards', label: '02 Guard Approach', scrollAt: 0.16, position: [0, 0, 0], lookAt: [0, 0, 0] },
+  { id: 'scene-03-command', label: '03 Holographic Shield', scrollAt: 0.34, position: [0, 0, 0], lookAt: [0, 0, 0] },
+  { id: 'scene-04-portals', label: '04 Service Portals', scrollAt: 0.51, position: [0, 0, 0], lookAt: [0, 0, 0] },
+  { id: 'scene-05-clients', label: '05 Client Gallery', scrollAt: 0.68, position: [0, 0, 0], lookAt: [0, 0, 0] },
+  { id: 'scene-06-chennai', label: '06 Chennai Skyline', scrollAt: 0.84, position: [0, 0, 0], lookAt: [0, 0, 0] },
+  { id: 'scene-07-contact', label: '07 Control Room', scrollAt: 1.0, position: [0, 0, 0], lookAt: [0, 0, 0] }
 ];
 
 export const SERVICES_DATA: ServiceItem[] = [

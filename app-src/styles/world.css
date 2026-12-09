@@ -69,6 +69,33 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     linear-gradient(to bottom, rgba(0, 88, 163, 0.08) 1px, transparent 1px);
   background-size: 54px 54px;
 }
+.cinema-backdrop-root {
+  overflow: hidden;
+  background: #DCE8F5;
+  pointer-events: none;
+}
+.cinema-stage-3d {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+.cinema-scrubber-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cinema-ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(243, 248, 253, 0.34) 0%, rgba(243, 248, 253, 0.08) 42%, transparent 70%),
+    linear-gradient(180deg, rgba(25, 29, 36, 0.08) 0%, transparent 18%, transparent 72%, rgba(25, 29, 36, 0.22) 100%);
+  pointer-events: none;
+}
 .world-foreground-layer {
   position: relative;
   z-index: 5;
@@ -79,6 +106,10 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .world-foreground-layer input,
 .world-foreground-layer textarea,
 .world-foreground-layer select,
+.world-foreground-layer label,
+.world-foreground-layer .hero-float-card,
+.world-foreground-layer .cinema-scroll-hint,
+.world-foreground-layer .compact-side-card,
 .world-foreground-layer .glass-hero-panel,
 .world-foreground-layer .glass-stage-card,
 .world-foreground-layer .preview-card,
@@ -171,7 +202,47 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
 }
 .world-preloader.is-exiting { opacity: 0; visibility: hidden; pointer-events: none; }
-.preloader-canvas-wrap { position: absolute; inset: 0; pointer-events: none; }
+.preloader-rings-3d {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  pointer-events: none;
+}
+.pre-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2.5px solid rgba(0, 149, 218, 0.65);
+  box-shadow: 0 0 28px rgba(0, 149, 218, 0.32), inset 0 0 20px rgba(0, 88, 163, 0.25);
+}
+.pre-ring-1 {
+  width: min(460px, 84vw);
+  height: min(460px, 84vw);
+  animation: orbitRing1 6s linear infinite;
+}
+.pre-ring-2 {
+  width: min(560px, 94vw);
+  height: min(560px, 94vw);
+  border-color: rgba(0, 88, 163, 0.72);
+  border-style: dashed;
+  animation: orbitRing2 9s linear infinite;
+}
+.pre-shield-glow {
+  position: absolute;
+  width: 280px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(0, 149, 218, 0.24) 0%, transparent 70%);
+  filter: blur(18px);
+}
+@keyframes orbitRing1 {
+  from { transform: rotateX(68deg) rotateY(16deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateY(16deg) rotateZ(360deg); }
+}
+@keyframes orbitRing2 {
+  from { transform: rotateX(-64deg) rotateY(22deg) rotateZ(360deg); }
+  to { transform: rotateX(-64deg) rotateY(22deg) rotateZ(0deg); }
+}
 .preloader-foreground {
   position: relative;
   z-index: 2;
@@ -428,13 +499,54 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
    ========================================================================== */
 .home-world-chapters { display: flex; flex-direction: column; }
 .world-chapter {
-  min-height: 86vh;
-  padding: 76px 0;
+  min-height: 112vh;
+  padding: 84px 0 56px;
   display: flex;
   align-items: center;
 }
-.chapter-hero { min-height: calc(100vh - var(--nav-h)); padding: 48px 0 64px; }
-.chapter-split { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; align-items: end; }
+.chapter-cinema-bottom {
+  min-height: 128vh;
+  align-items: flex-end;
+  padding-top: 52vh;
+  padding-bottom: 48px;
+}
+.chapter-cinema-side {
+  min-height: 120vh;
+  padding-top: 108px;
+  align-items: center;
+}
+.compact-side-card {
+  max-width: 410px !important;
+  margin-top: 120px;
+  background: rgba(255, 255, 255, 0.86) !important;
+}
+.chapter-hero { min-height: calc(100vh - var(--nav-h)); padding: 36px 0 44px; align-items: flex-end; }
+.chapter-split, .cinema-hero-split { display: grid; grid-template-columns: minmax(0, 510px) 1fr; gap: 36px; align-items: end; }
+.cinema-glass-card {
+  padding: 26px 28px !important;
+  background: rgba(255, 255, 255, 0.84) !important;
+}
+.cinema-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(25, 29, 36, 0.82);
+  color: #E0F2FE;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+.cinema-scroll-hint .hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38BDF8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28);
+}
 
 .glass-hero-panel {
   padding: 32px;
@@ -862,7 +974,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   :root { --nav-h: 66px; }
   .top-bar, .nav-actions .btn-sm { display: none; }
   .brand-svg { width: 132px; height: 46px; }
-  .glass-hero-panel { padding: 22px 18px; }
+  .chapter-hero { padding-top: 165px; }
+  .chapter-cinema-bottom { min-height: 92vh; padding-top: 28vh; }
+  .glass-hero-panel, .cinema-glass-card { padding: 22px 18px !important; }
   .hero-highlights, .command-4-row, .preview-grid-4, .preview-grid-3, .map-zones-grid, .form-row-2, .scope-grid-4, .about-pillars, .clients-shaped-grid, .footer-grid, .service-meta-row { grid-template-columns: 1fr; }
   .hero-photo-peek { width: 100%; height: 200px; }
   .footer-bottom { justify-content: center; text-align: center; padding-bottom: 52px; }

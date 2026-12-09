@@ -3,7 +3,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { X } from 'lucide-react';
-import { WorldCanvas } from './components/3d/WorldCanvas';
+import { ScrollCinemaWorld } from './components/3d/ScrollCinemaWorld';
 import { WorldPreloader } from './components/3d/WorldPreloader';
 import { WorldNavigation } from './components/ui/WorldNavigation';
 import { HomeWorldStory } from './components/ui/HomeWorldStory';
@@ -79,7 +79,9 @@ export const App: React.FC = () => {
     }
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.55,
+      wheelMultiplier: 0.72,
+      touchMultiplier: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
@@ -182,16 +184,11 @@ export const App: React.FC = () => {
         <WorldPreloader onComplete={handlePreloaderComplete} reducedMotion={reducedMotion} />
       )}
 
-      {/* Persistent WebGL 3D Headquarters World (Never Unmounts Across Pages) */}
-      <WorldCanvas
+      {/* Persistent 60FPS Photorealistic Gemini Cinema 3D World (Forward & Reverse Scrubbing) */}
+      <ScrollCinemaWorld
         route={route}
         cameraMode={cameraMode}
         scrollProgress={scrollProgress}
-        activeZoneId={activeZoneId}
-        activeZoneMapPos={activeZoneMapPos}
-        onSelectZone={setActiveZoneId}
-        onOpenRoute={(r) => navigate(r)}
-        onSelectClient={setSelectedClient}
         reducedMotion={reducedMotion}
       />
 
