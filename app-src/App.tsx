@@ -62,12 +62,12 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Controlled Camera Handoff on Preloader completion: INTRO -> AUTO_PRESENTATION (or REDUCED_MOTION)
+  // Controlled Handoff on Preloader completion: starts strictly STILL on Frame 0 (scroll-driven only!)
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
     setCameraMode((prev) => {
       if (reducedMotion) return 'REDUCED_MOTION';
-      return prev === 'INTRO' ? 'AUTO_PRESENTATION' : prev;
+      return prev === 'INTRO' ? 'SCROLL_INTERACTIVE' : prev;
     });
   }, [reducedMotion]);
 

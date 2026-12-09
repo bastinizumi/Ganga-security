@@ -120,10 +120,10 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
                 type="button"
                 className="tour-pill-btn"
                 onClick={onToggleCameraMode}
-                title="Toggle Automatic 3D Camera Presentation"
+                title="Toggle Scroll-Only vs Auto Tour Mode"
               >
                 <span className={`dot-live ${cameraMode === 'AUTO_PRESENTATION' ? 'is-auto' : ''}`} />
-                <span>{cameraMode === 'AUTO_PRESENTATION' ? 'Auto Tour: ON' : '3D Explore'}</span>
+                <span>{cameraMode === 'AUTO_PRESENTATION' ? 'Auto Tour: ON' : 'Scroll-Controlled'}</span>
               </button>
             )}
             <button type="button" className="btn btn-primary btn-sm" onClick={() => go('contact', 6)}>

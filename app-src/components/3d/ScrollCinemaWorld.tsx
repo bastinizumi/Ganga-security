@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { CameraMode, RouteId } from '../../state/worldTypes';
 
-export const CINEMA_TOTAL_FRAMES = 150;
+export const CINEMA_TOTAL_FRAMES = 78;
 
 export function frameSrc(index: number): string {
   const clamped = Math.max(0, Math.min(CINEMA_TOTAL_FRAMES - 1, Math.round(index)));
@@ -119,13 +119,13 @@ interface ScrollCinemaWorldProps {
 }
 
 const SCROLL_FRAME_KEYS: [number, number][] = [
-  [0.0, 1],
-  [0.16, 32],
-  [0.34, 64],
-  [0.51, 89],
-  [0.68, 113],
-  [0.84, 139],
-  [1.0, 149]
+  [0.0, 0],
+  [0.16, 17],
+  [0.34, 34],
+  [0.51, 46],
+  [0.68, 59],
+  [0.84, 71],
+  [1.0, 77]
 ];
 
 function mapScrollToFrame(progress: number): number {
@@ -138,7 +138,7 @@ function mapScrollToFrame(progress: number): number {
       return f0 + (f1 - f0) * t;
     }
   }
-  return 149;
+  return CINEMA_TOTAL_FRAMES - 1;
 }
 
 const ROUTE_FRAME_TARGET: Record<RouteId, number> = {
@@ -197,12 +197,15 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
     let vh = window.innerHeight;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.5 : 2);
-      vw = window.innerWidth;
-      vh = window.innerHeight;
+      const box = stageRef.current || canvas;
+      vw = box.clientWidth || window.innerWidth;
+      vh = box.clientHeight || window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 2 : 2);
       canvas.width = Math.round(vw * dpr);
       canvas.height = Math.round(vh * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       lastDrawnIdx.current = -1;
     };
     resize();
@@ -224,16 +227,20 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
         targetNorm = (1 - Math.cos(autoClock.current * Math.PI * 2)) * 0.48;
       }
 
-      const targetFrame = mapScrollToFrame(targetNorm);
+      const targetFrame = Math.round(mapScrollToFrame(targetNorm));
 
       if (reducedMotion) {
         currentFrame.current = targetFrame;
       } else {
-        // Weighted film inertia + clamped max velocity so fast wheel scrolls forward OR backward stay slow & silky
+        // Weighted film inertia while scrolling; settles crisply onto whole HD frame once stopped
         const diff = targetFrame - currentFrame.current;
-        const step = diff * Math.min(1, dt * 4.2);
-        const maxPerFrame = 1.65;
-        currentFrame.current += Math.max(-maxPerFrame, Math.min(maxPerFrame, step));
+        if (Math.abs(diff) < 0.035) {
+          currentFrame.current = targetFrame;
+        } else {
+          const step = diff * Math.min(1, dt * 4.5);
+          const maxPerFrame = 1.45;
+          currentFrame.current += Math.max(-maxPerFrame, Math.min(maxPerFrame, step));
+        }
       }
 
       const fIdx = currentFrame.current;
@@ -244,8 +251,8 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
       const baseImg = findNearestReady(baseIdx);
       const nextImg = frameReady[nextIdx] ? framePool[nextIdx] : null;
 
-      // Subtle 3D Spatial Mouse Perspective Depth over Canvas
-      if (stageRef.current && !reducedMotion) {
+      // Subtle 3D Spatial Mouse Perspective Depth (Desktop only so mobile stay crisp flat 16:9)
+      if (stageRef.current && !reducedMotion && window.innerWidth > 768) {
         pointer.current.x += (pointer.current.tx - pointer.current.x) * Math.min(1, dt * 4.5);
         pointer.current.y += (pointer.current.ty - pointer.current.y) * Math.min(1, dt * 4.5);
         const ry = (-pointer.current.x * 1.45).toFixed(3);
@@ -253,6 +260,8 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
         const tx = (-pointer.current.x * 10).toFixed(2);
         const ty = (-pointer.current.y * 7).toFixed(2);
         stageRef.current.style.transform = `perspective(1400px) scale(1.038) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      } else if (stageRef.current) {
+        stageRef.current.style.transform = 'none';
       }
 
       if (baseImg) {

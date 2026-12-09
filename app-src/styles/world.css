@@ -91,9 +91,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .cinema-ambient-vignette {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(95deg, rgba(243, 248, 253, 0.34) 0%, rgba(243, 248, 253, 0.08) 42%, transparent 70%),
-    linear-gradient(180deg, rgba(25, 29, 36, 0.08) 0%, transparent 18%, transparent 72%, rgba(25, 29, 36, 0.22) 100%);
+  background: linear-gradient(180deg, rgba(25, 29, 36, 0.05) 0%, transparent 14%, transparent 78%, rgba(25, 29, 36, 0.14) 100%);
   pointer-events: none;
 }
 .world-foreground-layer {
@@ -516,16 +514,42 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   align-items: center;
 }
 .compact-side-card {
-  max-width: 410px !important;
-  margin-top: 120px;
-  background: rgba(255, 255, 255, 0.86) !important;
+  max-width: 390px !important;
+  margin-top: 22vh;
+  background: rgba(255, 255, 255, 0.88) !important;
 }
-.chapter-hero { min-height: calc(100vh - var(--nav-h)); padding: 36px 0 44px; align-items: flex-end; }
-.chapter-split, .cinema-hero-split { display: grid; grid-template-columns: minmax(0, 510px) 1fr; gap: 36px; align-items: end; }
+.chapter-hero {
+  min-height: calc(100vh - var(--nav-h));
+  padding: 46vh 0 28px;
+  align-items: flex-end;
+}
+.chapter-split, .cinema-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) 1fr;
+  gap: 24px;
+  align-items: end;
+}
 .cinema-glass-card {
-  padding: 26px 28px !important;
-  background: rgba(255, 255, 255, 0.84) !important;
+  padding: 18px 22px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
 }
+.cinema-glass-card .eyebrow-pill { margin-bottom: 10px; padding: 5px 12px; font-size: 0.72rem; }
+.cinema-glass-card .hero-title {
+  font-size: clamp(1.45rem, 2.25vw, 2.05rem);
+  margin-bottom: 8px;
+}
+.cinema-glass-card .hero-desc {
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+  line-height: 1.48;
+}
+.cinema-glass-card .discipline-chips { gap: 5px; margin-bottom: 14px; }
+.cinema-glass-card .discipline-chips span { font-size: 0.68rem; padding: 4px 9px; }
+.cinema-glass-card .hero-cta-row { margin-bottom: 14px; gap: 10px; }
+.cinema-glass-card .btn-lg { padding: 10px 18px; font-size: 0.85rem; }
+.cinema-glass-card .hl-item { padding: 8px 10px; }
+.cinema-glass-card .hl-item strong { font-size: 0.92rem; }
+.cinema-glass-card .hl-item span { font-size: 0.68rem; }
 .cinema-scroll-hint {
   display: inline-flex;
   align-items: center;
@@ -971,12 +995,37 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 768px) {
-  :root { --nav-h: 66px; }
+  :root { --nav-h: 64px; }
   .top-bar, .nav-actions .btn-sm { display: none; }
   .brand-svg { width: 132px; height: 46px; }
-  .chapter-hero { padding-top: 165px; }
-  .chapter-cinema-bottom { min-height: 92vh; padding-top: 28vh; }
-  .glass-hero-panel, .cinema-glass-card { padding: 22px 18px !important; }
+
+  /* Mobile Sticky Widescreen 16:9 Cinema Stage directly below Navbar: 0% crop! */
+  .cinema-backdrop-root {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: min(56.25vw, 240px);
+    z-index: 900;
+    border-bottom: 2px solid var(--logo-sky);
+    box-shadow: 0 12px 30px rgba(25, 29, 36, 0.22);
+  }
+  .cinema-stage-3d { transform: none !important; transition: none !important; }
+  .world-foreground-layer {
+    padding-top: min(56.25vw, 240px);
+    background: linear-gradient(180deg, #F3F8FD 0%, #EBF3FC 100%);
+  }
+  .world-chapter,
+  .chapter-hero,
+  .chapter-cinema-side,
+  .chapter-cinema-bottom {
+    min-height: auto;
+    padding: 22px 0 28px;
+    align-items: stretch;
+  }
+  .compact-side-card { margin-top: 0; max-width: 100% !important; }
+  .glass-hero-panel, .cinema-glass-card { padding: 20px 18px !important; }
   .hero-highlights, .command-4-row, .preview-grid-4, .preview-grid-3, .map-zones-grid, .form-row-2, .scope-grid-4, .about-pillars, .clients-shaped-grid, .footer-grid, .service-meta-row { grid-template-columns: 1fr; }
   .hero-photo-peek { width: 100%; height: 200px; }
   .footer-bottom { justify-content: center; text-align: center; padding-bottom: 52px; }
