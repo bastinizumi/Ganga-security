@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
 import { BUSINESS_INFO, ZONES_DATA } from '../../data/siteData';
 
@@ -27,6 +27,25 @@ export const ContactControlSection: React.FC<ContactControlSectionProps> = ({
   const [details, setDetails] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [feedback, setFeedback] = useState<{ msg: string; error: boolean }>({ msg: '', error: false });
+  const multiSelectRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (multiSelectRef.current && !multiSelectRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [dropdownOpen]);
 
   useEffect(() => {
     if (preselectedServices.length > 0) setSelectedServices(preselectedServices);
@@ -137,7 +156,7 @@ export const ContactControlSection: React.FC<ContactControlSectionProps> = ({
       </div>
 
       <div className="quote-form-card">
-        <h3>REQUEST YOUR FREE SITE ASSESSMENT</h3>
+        <h3>GET A FREE QUOTE</h3>
         <p className="form-sub">Fill in your requirements for an instant WhatsApp dispatch or Email quote.</p>
 
         <form onSubmit={handleSubmitWhatsApp} noValidate>
@@ -192,17 +211,17 @@ export const ContactControlSection: React.FC<ContactControlSectionProps> = ({
 
           <div className="field">
             <label>Multiple Service Selection *</label>
-            <div className={`multi-select ${dropdownOpen ? 'open' : ''}`}>
+            <div ref={multiSelectRef} className={`multi-select ${dropdownOpen ? 'open' : ''}`}>
               <button
                 type="button"
                 className="multi-select-trigger"
                 onClick={() => setDropdownOpen((o) => !o)}
                 aria-expanded={dropdownOpen}
               >
-                <span style={{ color: selectedServices.length ? '#191D24' : undefined }}>
+                <span className="ms-trigger-text" style={{ color: selectedServices.length ? '#191D24' : undefined }}>
                   {selectedServices.length ? selectedServices.join(', ') : 'Select one or more services'}
                 </span>
-                <ChevronDown size={16} />
+                <ChevronDown size={16} className="ms-caret" />
               </button>
               <div className="multi-select-dropdown">
                 {SERVICE_OPTIONS.map((opt) => (

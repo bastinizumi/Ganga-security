@@ -56,7 +56,7 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
 
             <div className="hero-cta-row">
               <button type="button" className="btn btn-primary btn-lg" onClick={() => onNavigate('contact', 6)}>
-                Request Free Site Quote →
+                Get Free Quote →
               </button>
               <button type="button" className="btn btn-outline btn-lg" onClick={() => onNavigate('services', 3)}>
                 Explore Services

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { BUSINESS_INFO, SERVICES_DATA } from '../../data/siteData';
@@ -20,9 +20,31 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
   onToggleCameraMode
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const servicesDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (servicesDropdownRef.current && !servicesDropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setServicesOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [servicesOpen]);
 
   const go = (target: RouteId, wpIdx?: number) => {
     setDrawerOpen(false);
+    setServicesOpen(false);
     onNavigate(target, wpIdx);
   };
 
@@ -69,16 +91,18 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
               ABOUT
             </button>
 
-            <div className="nav-item-dropdown">
+            <div ref={servicesDropdownRef} className={`nav-item-dropdown ${servicesOpen ? 'open' : ''}`}>
               <button
                 type="button"
                 className={`nav-link nav-link-parent ${isServiceRoute ? 'active' : ''}`}
-                onClick={() => go('services', 3)}
+                onClick={() => setServicesOpen((o) => !o)}
+                aria-expanded={servicesOpen}
+                aria-haspopup="menu"
               >
                 <span>SERVICES</span>
                 <ChevronDown size={14} strokeWidth={2.5} className="nav-caret" />
               </button>
-              <div className="nav-dropdown-menu">
+              <div className="nav-dropdown-menu" role="menu">
                 <button type="button" className="nav-dropdown-link" onClick={() => go('services', 3)}>
                   <span>All 4 Service Divisions</span>
                 </button>
@@ -118,8 +142,9 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
             {route === 'home' && cameraMode !== 'REDUCED_MOTION' && (
               <button
                 type="button"
-                className="tour-pill-btn"
+                className={`tour-pill-btn ${cameraMode === 'AUTO_PRESENTATION' ? 'is-auto-active' : ''}`}
                 onClick={onToggleCameraMode}
+                aria-pressed={cameraMode === 'AUTO_PRESENTATION'}
                 title="Toggle Scroll-Only vs Auto Tour Mode"
               >
                 <span className={`dot-live ${cameraMode === 'AUTO_PRESENTATION' ? 'is-auto' : ''}`} />
@@ -127,7 +152,7 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
               </button>
             )}
             <button type="button" className="btn btn-primary btn-sm" onClick={() => go('contact', 6)}>
-              Free Site Quote
+              Get Free Quote
             </button>
             <button
               type="button"
@@ -163,21 +188,34 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
         <div className="mobile-drawer-body">
           <button type="button" className="mobile-nav-link" onClick={() => go('home', 0)}>Home</button>
           <button type="button" className="mobile-nav-link" onClick={() => go('about')}>About Standards</button>
-          <button type="button" className="mobile-nav-link" onClick={() => go('services', 3)}>All 4 Services</button>
-          <div className="mobile-sublinks">
-            {SERVICES_DATA.map((srv) => (
-              <button key={srv.id} type="button" onClick={() => go(srv.route)}>
-                {srv.num}. {srv.title}
+          <button
+            type="button"
+            className={`mobile-nav-link mobile-nav-toggle ${mobileServicesOpen ? 'open' : ''}`}
+            onClick={() => setMobileServicesOpen((o) => !o)}
+            aria-expanded={mobileServicesOpen}
+          >
+            <span>Services</span>
+            <ChevronDown size={18} strokeWidth={2.5} className="mobile-caret" />
+          </button>
+          {mobileServicesOpen && (
+            <div className="mobile-sublinks">
+              <button type="button" className="mobile-sublinks-all" onClick={() => go('services', 3)}>
+                All 4 Service Divisions
               </button>
-            ))}
-          </div>
+              {SERVICES_DATA.map((srv) => (
+                <button key={srv.id} type="button" onClick={() => go(srv.route)}>
+                  {srv.num}. {srv.title}
+                </button>
+              ))}
+            </div>
+          )}
           <button type="button" className="mobile-nav-link" onClick={() => go('clients', 4)}>Trusted Clients</button>
           <button type="button" className="mobile-nav-link" onClick={() => go('contact', 6)}>Contact Control Room</button>
         </div>
 
         <div className="mobile-drawer-foot">
           <button type="button" className="btn btn-primary btn-block" onClick={() => go('contact', 6)}>
-            Request Free Site Assessment
+            Get Free Quote →
           </button>
           <div className="mobile-quick-call">
             <a href={BUSINESS_INFO.telPrimary}>Call {BUSINESS_INFO.phonePrimary}</a>
