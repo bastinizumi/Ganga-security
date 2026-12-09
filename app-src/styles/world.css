@@ -399,42 +399,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   background: linear-gradient(90deg, var(--logo-royal), var(--logo-sky), #38BDF8);
 }
 
-.world-waypoint-rail {
-  position: fixed;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 950;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1px solid #C8DDF1;
-  box-shadow: 0 12px 28px rgba(0, 88, 163, 0.14);
-}
-.wp-dot-btn { position: relative; width: 16px; height: 16px; display: grid; place-items: center; }
-.wp-dot { width: 8px; height: 8px; border-radius: 50%; background: #94B8DA; transition: all 0.2s ease; }
-.wp-dot-btn.active .wp-dot, .wp-dot-btn:hover .wp-dot { width: 12px; height: 12px; background: var(--logo-royal); box-shadow: 0 0 0 4px rgba(0, 149, 218, 0.25); }
-.wp-label {
-  position: absolute;
-  right: 26px;
-  white-space: nowrap;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--bg-charcoal);
-  color: #FFFFFF;
-  font-size: 0.72rem;
-  font-weight: 700;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(6px);
-  transition: all 0.2s ease;
-}
-.wp-dot-btn:hover .wp-label { opacity: 1; transform: translateX(0); }
-
 /* ==========================================================================
    BUTTONS & TILT 3D CARDS
    ========================================================================== */
@@ -985,7 +949,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .modal-client-img.is-logo-box img { object-fit: contain; }
 
 @media (max-width: 1024px) {
-  .nav-links, .world-waypoint-rail, .tour-pill-btn { display: none; }
+  .nav-links, .tour-pill-btn { display: none; }
   .mobile-menu-btn { display: grid; }
   .chapter-split, .city-hud-overlay, .contact-layout, .service-row, .modal-client-grid { grid-template-columns: 1fr; }
   .command-4-row, .preview-grid-4, .preview-grid-3, .heritage-metrics-strip { grid-template-columns: repeat(2, 1fr); }

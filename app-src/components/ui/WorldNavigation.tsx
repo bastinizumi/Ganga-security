@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
-import { BUSINESS_INFO, SCENE_WAYPOINTS, SERVICES_DATA } from '../../data/siteData';
+import { BUSINESS_INFO, SERVICES_DATA } from '../../data/siteData';
 import type { CameraMode, RouteId } from '../../state/worldTypes';
 
 interface WorldNavigationProps {
@@ -145,29 +145,6 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
           aria-hidden="true"
         />
       </header>
-
-      {/* Scene Waypoint Quick Navigator Rail on Home Desktop */}
-      {route === 'home' && (
-        <aside className="world-waypoint-rail" aria-label="3D Scene Waypoint Navigator">
-          {SCENE_WAYPOINTS.map((wp, idx) => {
-            const active =
-              Math.abs(scrollProgress - wp.scrollAt) < 0.09 ||
-              (idx === SCENE_WAYPOINTS.length - 1 && scrollProgress > 0.91);
-            return (
-              <button
-                key={wp.id}
-                type="button"
-                className={`wp-dot-btn ${active ? 'active' : ''}`}
-                onClick={() => onNavigate('home', idx)}
-                title={wp.label}
-              >
-                <span className="wp-dot" />
-                <span className="wp-label">{wp.label}</span>
-              </button>
-            );
-          })}
-        </aside>
-      )}
 
       {/* Mobile Slide Drawer */}
       <div className={`mobile-drawer ${drawerOpen ? 'open' : ''}`} aria-hidden={!drawerOpen}>
