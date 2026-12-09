@@ -79,12 +79,8 @@ export const HomeWorldStory: React.FC<HomeWorldStoryProps> = ({
             </div>
           </div>
 
-          {/* Bottom-Right Proprietor Badge + Scroll Prompt keeping Center HQ Building Wide Open */}
+          {/* Bottom-Right Proprietor Badge keeping Center HQ Building Wide Open */}
           <div className="hero-right-anchor">
-            <div className="cinema-scroll-hint">
-              <span className="hint-dot" />
-              <span>Scroll Slowly Forward &amp; Back to Explore HQ ↓</span>
-            </div>
             <div className="hero-float-card">
               <div className="hfc-emblem">
                 <BrandLogo emblemOnly className="emblem-svg" />
