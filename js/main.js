@@ -415,10 +415,66 @@
     counterNodes.forEach(function (n) { countObserver.observe(n); });
   }
 
-  /* Optional GSAP 3 + ScrollTrigger Scroll Scrubbing Choreography */
+  /* Optional Lenis Smooth Scroll + GSAP 3 + ScrollTrigger Camera & LED Sync */
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenisInstance = null;
+
+  if (!reducedMotion && window.Lenis) {
+    try {
+      lenisInstance = new window.Lenis({
+        duration: 1.05,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true
+      });
+      if (window.gsap && window.ScrollTrigger) {
+        lenisInstance.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add(function (time) {
+          lenisInstance.raf(time * 1000);
+        });
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        var rafLenis = function (time) {
+          lenisInstance.raf(time);
+          requestAnimationFrame(rafLenis);
+        };
+        requestAnimationFrame(rafLenis);
+      }
+    } catch (e) {
+      lenisInstance = null;
+    }
+  }
+
   if (!reducedMotion && window.gsap && window.ScrollTrigger) {
     window.gsap.registerPlugin(window.ScrollTrigger);
+
+    // Sync Hero WebGL camera journey progress (0 -> 1)
+    var heroEl = document.querySelector('.hero');
+    if (heroEl) {
+      window.ScrollTrigger.create({
+        trigger: heroEl,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: function (self) {
+          window.GANGA_HERO_SCROLL = self.progress;
+        }
+      });
+    }
+
+    // Animate horizontal LED architectural rails with scroll
+    document.querySelectorAll('.arch-led-rail').forEach(function (rail) {
+      var beam = rail.querySelector('.arch-led-beam');
+      if (!beam) return;
+      window.ScrollTrigger.create({
+        trigger: rail,
+        start: 'top 95%',
+        end: 'bottom 5%',
+        scrub: true,
+        onUpdate: function (self) {
+          beam.style.setProperty('--led-pos', self.progress.toFixed(3));
+        }
+      });
+    });
 
     var heroMain = document.querySelector('.shape-hero-main');
     var heroCircle = document.querySelector('.shape-hero-circle');
@@ -473,6 +529,86 @@
             scrub: 0.6
           }
         });
+      });
+    });
+  }
+
+  /* Interactive 3D Chennai Zone Map Selector */
+  var ZONE_INFO = {
+    adyar: {
+      tag: 'HEADQUARTERS • RAPID COMMAND',
+      title: 'Adyar L.B. Road (Main Office)',
+      desc: 'Primary dispatch hub at No: 96/60, L.B. Road overseeing Shivasunder Hospital, residential communities, and instant standby relief teams.',
+      query: 'Adyar HQ'
+    },
+    thiruvanmiyur: {
+      tag: 'SOUTH COASTAL • EVENT HUB',
+      title: 'Thiruvanmiyur Zone',
+      desc: 'Dedicated guards, event bouncers & hall housekeeping deployed for BMG Mahal, apartments, and commercial properties.',
+      query: 'Thiruvanmiyur'
+    },
+    ecr: {
+      tag: 'COASTAL CORRIDOR • EVENTS',
+      title: 'East Coast Road (ECR)',
+      desc: 'Villa communities, banquet venues, and weekend VIP bouncer teams along the ECR belt with standby mobile backup.',
+      query: 'ECR'
+    },
+    omr: {
+      tag: 'TECH HUB • 24/7 ACCESS',
+      title: 'OMR IT Corridor',
+      desc: 'Front-desk corporate guards, badge screening, and workspace housekeeping supporting IT hubs including Anand Tech Verse.',
+      query: 'OMR IT Corridor'
+    },
+    velachery: {
+      tag: 'RESIDENTIAL & RETAIL',
+      title: 'Velachery Hub',
+      desc: 'Trained Men & Women apartment gate officers, parking marshals, and daily facility upkeep across Velachery.',
+      query: 'Velachery'
+    },
+    guindy: {
+      tag: 'COMMERCIAL & INDUSTRIAL',
+      title: 'Guindy Business Zone',
+      desc: 'Commercial builder sites, multi-tenant tower lobbies, and 24-hour perimeter access control backed by Adyar supervisors.',
+      query: 'Guindy'
+    },
+    tnagar: {
+      tag: 'COMMERCIAL & BUILDERS',
+      title: 'T. Nagar Commercial Hub',
+      desc: 'Showroom crowd discipline, Bhoomi & Buildings towers, and daytime retail customer greeting staff.',
+      query: 'T. Nagar'
+    },
+    mylapore: {
+      tag: 'HERITAGE & TEMPLES',
+      title: 'Mylapore Sacred & Residential',
+      desc: 'Respectful temple queue guidance and calm Men & Women officers safeguarding cultural & residential sites.',
+      query: 'Mylapore'
+    }
+  };
+
+  var mapButtons = document.querySelectorAll('.map-zone-btn');
+  if (mapButtons.length) {
+    var hudTag = document.getElementById('map-hud-tag');
+    var hudTitle = document.getElementById('map-hud-title');
+    var hudDesc = document.getElementById('map-hud-desc');
+    var hudCta = document.getElementById('map-hud-cta');
+
+    mapButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-zone');
+        var info = ZONE_INFO[key];
+        if (!info) return;
+
+        mapButtons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+
+        if (hudTag) hudTag.textContent = info.tag;
+        if (hudTitle) hudTitle.textContent = info.title;
+        if (hudDesc) hudDesc.textContent = info.desc;
+        if (hudCta) hudCta.textContent = 'Request Deployment in ' + info.query + ' →';
+
+        if (typeof window.focusChennaiZone === 'function') {
+          window.focusChennaiZone(key);
+        }
       });
     });
   }
