@@ -79,9 +79,9 @@ export const App: React.FC = () => {
     }
 
     const lenis = new Lenis({
-      duration: 1.55,
-      wheelMultiplier: 0.72,
-      touchMultiplier: 0.9,
+      duration: 1.95,
+      wheelMultiplier: 0.45,
+      touchMultiplier: 0.72,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
@@ -132,16 +132,16 @@ export const App: React.FC = () => {
       if (targetRoute !== 'home') {
         const subpageDepth: Record<RouteId, number> = {
           home: 0,
-          services: 0.52,
-          'security-guards': 0.16,
-          'housekeeping-services': 0.52,
-          'bouncers-event-security': 0.52,
-          'corporate-builder-staffing': 0.52,
-          about: 0.34,
-          clients: 0.68,
+          services: 0.54,
+          'security-guards': 0.18,
+          'housekeeping-services': 0.54,
+          'bouncers-event-security': 0.56,
+          'corporate-builder-staffing': 0.58,
+          about: 0.37,
+          clients: 0.70,
           contact: 1.0
         };
-        setScrollProgress(subpageDepth[targetRoute] ?? 0.34);
+        setScrollProgress(subpageDepth[targetRoute] ?? 0.37);
         setCameraMode(reducedMotion ? 'REDUCED_MOTION' : 'SCROLL_INTERACTIVE');
         window.location.hash = targetRoute;
         setRoute(targetRoute);

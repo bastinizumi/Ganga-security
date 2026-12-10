@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { CameraMode, RouteId } from '../../state/worldTypes';
 
-export const CINEMA_TOTAL_FRAMES = 78;
+export const CINEMA_TOTAL_FRAMES = 144;
 
 export function frameSrc(index: number): string {
   const clamped = Math.max(0, Math.min(CINEMA_TOTAL_FRAMES - 1, Math.round(index)));
@@ -21,10 +21,10 @@ export function startCinemaPreload(onCriticalProgress?: (pct: number) => void, o
   }
   preloadStarted = true;
 
-  // Priority Queue 1: 18 evenly spaced key frames (~1.0 MB total) for fast interactive startup
+  // Priority Queue 1: 16 evenly spaced key frames (~880 KB total) for fast crisp startup
   const criticalIndices: number[] = [];
-  for (let i = 0; i < 18; i++) {
-    criticalIndices.push(Math.round((i * (CINEMA_TOTAL_FRAMES - 1)) / 17));
+  for (let i = 0; i < 16; i++) {
+    criticalIndices.push(Math.round((i * (CINEMA_TOTAL_FRAMES - 1)) / 15));
   }
   const criticalSet = new Set(criticalIndices);
 
@@ -63,7 +63,7 @@ export function startCinemaPreload(onCriticalProgress?: (pct: number) => void, o
   };
 
   const loadRemaining = () => {
-    // Load even frames first for 30fps smoothness, then fill odd frames for full 60fps blend
+    // Stream all remaining HD frames smoothly right after initial reveal
     const even: number[] = [];
     const odd: number[] = [];
     for (let i = 0; i < CINEMA_TOTAL_FRAMES; i++) {
@@ -72,13 +72,13 @@ export function startCinemaPreload(onCriticalProgress?: (pct: number) => void, o
         else odd.push(i);
       }
     }
-    even.forEach((idx, pos) => setTimeout(() => loadFrame(idx, false), pos * 18));
-    odd.forEach((idx, pos) => setTimeout(() => loadFrame(idx, false), even.length * 18 + pos * 20));
+    even.forEach((idx, pos) => setTimeout(() => loadFrame(idx, false), pos * 10));
+    odd.forEach((idx, pos) => setTimeout(() => loadFrame(idx, false), even.length * 10 + pos * 12));
   };
 
   criticalIndices.forEach((idx) => loadFrame(idx, true));
-  // Safety guarantee: unlock even if slow network takes >2.4s while streaming continues cleanly
-  setTimeout(finishCritical, 2400);
+  // Safety guarantee: unlock even if slow network takes >1.8s while streaming continues cleanly
+  setTimeout(finishCritical, 1800);
 }
 
 function findNearestReady(target: number): HTMLImageElement | null {
@@ -120,12 +120,12 @@ interface ScrollCinemaWorldProps {
 
 const SCROLL_FRAME_KEYS: [number, number][] = [
   [0.0, 0],
-  [0.16, 17],
-  [0.34, 34],
-  [0.51, 46],
-  [0.68, 59],
-  [0.84, 71],
-  [1.0, 77]
+  [0.18, 34],
+  [0.37, 62],
+  [0.54, 100],
+  [0.70, 122],
+  [0.86, 137],
+  [1.0, 143]
 ];
 
 function mapScrollToFrame(progress: number): number {
@@ -143,21 +143,20 @@ function mapScrollToFrame(progress: number): number {
 
 const ROUTE_FRAME_TARGET: Record<RouteId, number> = {
   home: 0,
-  'security-guards': 0.16,
-  about: 0.34,
-  services: 0.51,
-  'housekeeping-services': 0.51,
-  'bouncers-event-security': 0.53,
-  'corporate-builder-staffing': 0.55,
-  clients: 0.68,
+  'security-guards': 0.18,
+  about: 0.37,
+  services: 0.54,
+  'housekeeping-services': 0.54,
+  'bouncers-event-security': 0.56,
+  'corporate-builder-staffing': 0.58,
+  clients: 0.70,
   contact: 0.88
 };
 
 /**
  * Photorealistic Bidirectional 60FPS Scroll-Cinema Engine:
- * Drives the user's 150-frame Gemini HD architectural walkthrough forward and backward
- * with velocity clamping, exponential inertia damping, cross-frame sub-pixel blending,
- * and subtle 3D mouse-perspective parallax.
+ * Drives 144 crisp HD frames forward & backward using stable refs (no loop teardown on scroll),
+ * gentle velvet film velocity damping, and zero translucent ghosting blur.
  */
 export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
   route,
@@ -168,10 +167,20 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const currentFrame = useRef(0);
-  const lastDrawnIdx = useRef(-1);
+  const lastDrawnImg = useRef<HTMLImageElement | null>(null);
   const autoClock = useRef(0);
   const pointer = useRef({ tx: 0, ty: 0, x: 0, y: 0 });
   const [posterFallback] = useState(() => frameSrc(0));
+
+  // Keep dynamic playback props in refs so the RAF loop and canvas NEVER reset/clear on scroll
+  const scrollProgressRef = useRef(scrollProgress);
+  const cameraModeRef = useRef(cameraMode);
+  const routeRef = useRef(route);
+  const reducedMotionRef = useRef(reducedMotion);
+  scrollProgressRef.current = scrollProgress;
+  cameraModeRef.current = cameraMode;
+  routeRef.current = route;
+  reducedMotionRef.current = reducedMotion;
 
   useEffect(() => {
     startCinemaPreload();
@@ -200,13 +209,13 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
       const box = stageRef.current || canvas;
       vw = box.clientWidth || window.innerWidth;
       vh = box.clientHeight || window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 2 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(vw * dpr);
       canvas.height = Math.round(vh * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      lastDrawnIdx.current = -1;
+      lastDrawnImg.current = null;
     };
     resize();
     window.addEventListener('resize', resize);
@@ -218,62 +227,51 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
       const dt = Math.min((now - lastTs) / 1000, 0.05);
       lastTs = now;
 
-      let targetNorm = route === 'home' ? scrollProgress : (ROUTE_FRAME_TARGET[route] ?? 0.35);
+      const curRoute = routeRef.current;
+      const curMode = cameraModeRef.current;
+      const isReduced = reducedMotionRef.current;
 
-      if (cameraMode === 'AUTO_PRESENTATION' && route === 'home' && !reducedMotion) {
-        // Ultra-calm 34-second continuous cinematic sweep through HQ -> Guards -> Shield -> Portals -> Gallery
-        autoClock.current = (autoClock.current + dt * 0.029) % 1;
-        // Smooth ping-pong sinusoidal travel so it glides seamlessly forward and back without jumping
+      let targetNorm = curRoute === 'home' ? scrollProgressRef.current : (ROUTE_FRAME_TARGET[curRoute] ?? 0.37);
+
+      if (curMode === 'AUTO_PRESENTATION' && curRoute === 'home' && !isReduced) {
+        // Ultra-calm 42-second continuous cinematic sweep through HQ -> Guards -> Shield -> Portals -> Gallery
+        autoClock.current = (autoClock.current + dt * 0.024) % 1;
         targetNorm = (1 - Math.cos(autoClock.current * Math.PI * 2)) * 0.48;
       }
 
       const targetFrame = Math.round(mapScrollToFrame(targetNorm));
 
-      if (reducedMotion) {
+      if (isReduced) {
         currentFrame.current = targetFrame;
       } else {
-        // Weighted film inertia while scrolling; settles crisply onto whole HD frame once stopped
+        // Smooth velvet film damping: never whips too fast, settles crisply onto target HD frame
         const diff = targetFrame - currentFrame.current;
-        if (Math.abs(diff) < 0.035) {
+        if (Math.abs(diff) < 0.06) {
           currentFrame.current = targetFrame;
         } else {
-          const step = diff * Math.min(1, dt * 4.5);
-          const maxPerFrame = 1.45;
+          const step = diff * Math.min(1, dt * 3.1);
+          const maxPerFrame = 0.65;
           currentFrame.current += Math.max(-maxPerFrame, Math.min(maxPerFrame, step));
         }
       }
 
-      const fIdx = currentFrame.current;
-      const baseIdx = Math.floor(fIdx);
-      const nextIdx = Math.min(CINEMA_TOTAL_FRAMES - 1, baseIdx + 1);
-      const frac = fIdx - baseIdx;
+      const crispIdx = Math.max(0, Math.min(CINEMA_TOTAL_FRAMES - 1, Math.round(currentFrame.current)));
+      const crispImg = findNearestReady(crispIdx);
 
-      const baseImg = findNearestReady(baseIdx);
-      const nextImg = frameReady[nextIdx] ? framePool[nextIdx] : null;
-
-      // Subtle 3D Spatial Mouse Perspective Depth (Desktop only so mobile stay crisp flat 16:9)
-      if (stageRef.current && !reducedMotion && window.innerWidth > 768) {
-        pointer.current.x += (pointer.current.tx - pointer.current.x) * Math.min(1, dt * 4.5);
-        pointer.current.y += (pointer.current.ty - pointer.current.y) * Math.min(1, dt * 4.5);
-        const ry = (-pointer.current.x * 1.45).toFixed(3);
-        const rx = (pointer.current.y * 1.15).toFixed(3);
-        const tx = (-pointer.current.x * 10).toFixed(2);
-        const ty = (-pointer.current.y * 7).toFixed(2);
-        stageRef.current.style.transform = `perspective(1400px) scale(1.038) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      // Gentle flat 2D parallax pan on Desktop (NO CSS 3D rotation blur on canvas pixels)
+      if (stageRef.current && !isReduced && window.innerWidth > 768) {
+        pointer.current.x += (pointer.current.tx - pointer.current.x) * Math.min(1, dt * 4);
+        pointer.current.y += (pointer.current.ty - pointer.current.y) * Math.min(1, dt * 4);
+        const tx = Math.round(-pointer.current.x * 6);
+        const ty = Math.round(-pointer.current.y * 4);
+        stageRef.current.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1.012)`;
       } else if (stageRef.current) {
         stageRef.current.style.transform = 'none';
       }
 
-      if (baseImg) {
-        // Redraw on sub-frame change or initial frame arrival
-        if (Math.abs(fIdx - lastDrawnIdx.current) > 0.002 || lastDrawnIdx.current < 0) {
-          drawCover(ctx, baseImg, vw, vh, 1);
-          if (nextImg && nextIdx !== baseIdx && frac > 0.02) {
-            drawCover(ctx, nextImg, vw, vh, frac);
-          }
-          ctx.globalAlpha = 1;
-          lastDrawnIdx.current = fIdx;
-        }
+      if (crispImg && crispImg !== lastDrawnImg.current) {
+        drawCover(ctx, crispImg, vw, vh, 1);
+        lastDrawnImg.current = crispImg;
       }
 
       raf = requestAnimationFrame(tick);
@@ -284,7 +282,7 @@ export const ScrollCinemaWorld: React.FC<ScrollCinemaWorldProps> = ({
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };
-  }, [cameraMode, reducedMotion, route, scrollProgress]);
+  }, []);
 
   return (
     <div className="world-canvas-fixed cinema-backdrop-root" aria-hidden="true">
