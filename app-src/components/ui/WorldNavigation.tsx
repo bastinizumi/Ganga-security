@@ -2,22 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { BUSINESS_INFO, SERVICES_DATA } from '../../data/siteData';
-import type { CameraMode, RouteId } from '../../state/worldTypes';
+import type { RouteId } from '../../state/worldTypes';
 
 interface WorldNavigationProps {
   route: RouteId;
   scrollProgress: number;
-  cameraMode: CameraMode;
   onNavigate: (route: RouteId, waypointIdx?: number) => void;
-  onToggleCameraMode: () => void;
 }
 
 export const WorldNavigation: React.FC<WorldNavigationProps> = ({
   route,
   scrollProgress,
-  cameraMode,
-  onNavigate,
-  onToggleCameraMode
+  onNavigate
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -139,18 +135,6 @@ export const WorldNavigation: React.FC<WorldNavigationProps> = ({
           </nav>
 
           <div className="nav-actions">
-            {route === 'home' && cameraMode !== 'REDUCED_MOTION' && (
-              <button
-                type="button"
-                className={`tour-pill-btn ${cameraMode === 'AUTO_PRESENTATION' ? 'is-auto-active' : ''}`}
-                onClick={onToggleCameraMode}
-                aria-pressed={cameraMode === 'AUTO_PRESENTATION'}
-                title="Toggle Scroll-Only vs Auto Tour Mode"
-              >
-                <span className={`dot-live ${cameraMode === 'AUTO_PRESENTATION' ? 'is-auto' : ''}`} />
-                <span>{cameraMode === 'AUTO_PRESENTATION' ? 'Auto Tour: ON' : 'Scroll-Controlled'}</span>
-              </button>
-            )}
             <button type="button" className="btn btn-primary btn-sm" onClick={() => go('contact', 6)}>
               Get Free Quote
             </button>

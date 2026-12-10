@@ -195,11 +195,7 @@ export const App: React.FC = () => {
       <WorldNavigation
         route={route}
         scrollProgress={scrollProgress}
-        cameraMode={cameraMode}
         onNavigate={navigate}
-        onToggleCameraMode={() =>
-          setCameraMode((m) => (m === 'AUTO_PRESENTATION' ? 'SCROLL_INTERACTIVE' : 'AUTO_PRESENTATION'))
-        }
       />
 
       <main className="world-foreground-layer">

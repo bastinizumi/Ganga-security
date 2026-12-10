@@ -387,29 +387,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .nav-dropdown-divider { height: 1px; background: var(--border-light); margin: 4px 8px; }
 
 .nav-actions { display: flex; align-items: center; gap: 10px; }
-.tour-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 162px;
-  flex-shrink: 0;
-  white-space: nowrap;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--bg-ice);
-  border: 1px solid #C6DEF3;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--logo-royal);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-.tour-pill-btn.is-auto-active {
-  background: #DDF0FD;
-  border-color: var(--logo-sky);
-  color: #003A70;
-  box-shadow: 0 4px 12px rgba(0, 149, 218, 0.18);
-}
 .scroll-progress-bar {
   position: absolute;
   left: 0;
@@ -1067,7 +1044,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 1024px) {
-  .nav-links, .tour-pill-btn { display: none; }
+  .nav-links { display: none; }
   .mobile-menu-btn { display: grid; }
   .brand-svg { width: 196px; height: 68px; }
   .chapter-split, .city-hud-overlay, .contact-layout, .service-row, .modal-client-grid { grid-template-columns: 1fr; }
