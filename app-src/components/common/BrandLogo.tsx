@@ -43,12 +43,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', emblemOnly
           </g>
           <text
             x="6.08"
-            y="125.48"
+            y="127"
             textLength="264.00"
             lengthAdjust="spacingAndGlyphs"
-            fill="#3E4147"
+            fill="#1E242D"
             fontFamily="'Courier New', Courier, 'Liberation Mono', monospace"
-            fontSize="19"
+            fontSize="21"
             fontWeight="700"
             wordSpacing="-3"
           >

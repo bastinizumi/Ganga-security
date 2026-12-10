@@ -23,7 +23,7 @@
   --radius-lg: 26px;
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --nav-h: 74px;
+  --nav-h: 82px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -311,7 +311,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   top: 0;
   height: var(--nav-h);
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(213, 230, 247, 0.9);
@@ -319,7 +319,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .nav-container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-.brand-svg { width: 156px; height: 55px; }
+.brand-svg { width: 215px; height: 74px; display: block; }
 .nav-links { display: flex; align-items: center; gap: 26px; }
 .nav-link { font-size: 0.84rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-dark); position: relative; padding: 6px 0; }
 .nav-link:hover, .nav-link.active { color: var(--logo-royal); }
@@ -1061,9 +1061,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .modal-client-img.is-logo-box { padding: 16px; background: #FFFFFF; border: 1px solid var(--border-light); }
 .modal-client-img.is-logo-box img { object-fit: contain; }
 
+@media (max-width: 1180px) {
+  .brand-svg { width: 192px; height: 67px; }
+  .nav-links { gap: 18px; }
+}
+
 @media (max-width: 1024px) {
   .nav-links, .tour-pill-btn { display: none; }
   .mobile-menu-btn { display: grid; }
+  .brand-svg { width: 196px; height: 68px; }
   .chapter-split, .city-hud-overlay, .contact-layout, .service-row, .modal-client-grid { grid-template-columns: 1fr; }
   .service-row-reverse .service-visual-wrap { order: 0; }
   .command-4-row, .preview-grid-4, .preview-grid-3, .heritage-metrics-strip { grid-template-columns: repeat(2, 1fr); }
@@ -1074,9 +1080,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 768px) {
-  :root { --nav-h: 64px; }
+  :root { --nav-h: 72px; }
   .top-bar, .nav-actions .btn-sm { display: none; }
-  .brand-svg { width: 132px; height: 46px; }
+  .brand-svg { width: 184px; height: 64px; }
 
   /* Mobile Sticky Widescreen 16:9 Cinema Stage directly below Navbar: 0% crop! */
   .cinema-backdrop-root {
